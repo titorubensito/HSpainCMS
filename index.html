@@ -1,8 +1,7 @@
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1200, user-scalable=yes">
     <title>HSpain: ¡Créditos gratis, VIP y muchos eventos divertidos!</title>
     <link rel="stylesheet" href="./assets/css/index.css">
 </head>
@@ -14,18 +13,20 @@
                 <img src="assets/img/Logo-base-HSP.png" alt="Logo de HSpain">
             </div>
 
-            <div class="box-login">
-                <div class="form-login">
-                    <h2>Nombre de usuario</h2>
-                    <p>Escribe tu nombre de usuario e inicia sesión.</p>
-                    <input type="text" placeholder="Escribe tu nombre de usuario...">
-                    <h2>Contraseña</h2>
-                    <p>Escribe tu contraseña para iniciar sesión.</p>
-                    <input type="password" placeholder="Escribe tu contraseña...">
-                    <a>¿Olvidaste tu contraseña?</a>
+            <form action="#" method="POST" class="login-form-wrapper">
+                <div class="box-login">
+                    <div class="form-login">
+                        <h2>Nombre de usuario</h2>
+                        <p>Escribe tu nombre de usuario e inicia sesión.</p>
+                        <input type="text" name="username" placeholder="Escribe tu nombre de usuario..." required>
+                        <h2>Contraseña</h2>
+                        <p>Escribe tu contraseña para iniciar sesión.</p>
+                        <input type="password" name="password" placeholder="Escribe tu contraseña..." required>
+                        <a href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
                 </div>
-            </div>
-            <div class="btn-login">Iniciar sesión</div>
+                <button type="submit" class="btn-login">Iniciar sesión</button>
+            </form>
 
         </div>
         <div class="right">
