@@ -1,0 +1,189 @@
+        @font-face {
+            font-family: 'NotablyAbsent';
+            src: url('../fonts/NotablyAbsentDEMO.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --brand: #008DAB;
+            --muted: #8A8A8A;
+            --muted-2: #CDCDCD;
+            --max-width-recuadro: 702px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'NotablyAbsent', sans-serif;
+            background-image: url('../img/bg-mantenimiento.png');
+            background-position: center;
+            background-repeat: repeat;
+            background-size: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .logo {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, calc(-50% - 180px));
+            text-align: center;
+        }
+
+        .logo img {
+            max-width: 200px;
+            height: auto;
+
+        }
+
+        .box-mantenimiento {
+            background-image: url('../img/box-mantenimiento.png');
+            width: 702px;
+            height: 307px;
+            background-repeat: no-repeat;
+        }
+
+        .mantenimiento-info {
+            width: 420px;
+            height: 305px;
+            background-repeat: no-repeat;
+            float: left;
+        }
+
+        .mantenimiento-info h1 {
+            font-size: 44px;
+            font-weight: 500;
+            color: var(--brand);
+            margin-left: 25px;
+            margin-bottom: -10px;
+        }
+
+        .mantenimiento-info p {
+            font-family: sans-serif;
+            font-size: 15px;
+            margin-left: 25px;
+            color: var(--muted);
+        }
+
+        .discord {
+            width: 376px;
+            height: 49px;
+            background-image: url('../img/btn-discord.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            margin-left: 25px;
+            margin-top: 33px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .discord a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 19px;
+        }
+
+        .mantenimiento-form {
+            width: 275px;
+            height: 305px;
+            background-repeat: no-repeat;
+            float: right;
+            display: flex;
+            align-items: center;
+        }
+
+        .box-sesion {
+
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+            text-align: start;
+
+        }
+
+        .box-sesion h2 {
+            font-size: 27px;
+            font-weight: 100;
+            color: var(--muted);
+            margin-bottom: -12px;
+            margin-top: -2px;
+        }
+
+        .box-sesion p {
+            margin: 0 0 2px 0;
+            font-family: sans-serif;
+            font-size: 13px;
+            color: var(--muted-2);
+        }
+
+        .box-sesion input {
+            width: 237px;
+            height: 42px;
+            background-image: url(../img/btn-mnt.png);
+            background-size: contain;
+            padding: 10px;
+            border: none;
+            color: var(--muted-2);
+            outline: none;
+        }
+
+        .box-sesion input::placeholder {
+            color: #CDCDCD;
+        }
+
+        .box-sesion button {
+            width: 237px;
+            height: 37px;
+            font-size: 17px;
+            margin-top: 5px;
+            background-image: url(../img/btn-login.png);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .barco {
+            position: fixed;
+            width: 423px;
+            height: 277px;
+            margin-top: 500px;
+            margin-right: 1200px;
+            background-image: url('../img/barco.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        .lancha {
+            position: fixed;
+            width: 143px;
+            height: 123px;
+            margin-top: 500px;
+            background-image: url('../img/jet-sky.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        .isla {
+            position: fixed;
+            width: 263px;
+            height: 261px;
+            margin-top: 500px;
+            margin-left: 1000px;
+            background-image: url('../img/naufrago.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+        }

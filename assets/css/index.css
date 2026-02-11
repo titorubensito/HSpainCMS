@@ -1,1 +1,343 @@
+   @font-face {
+       font-family: 'NotablyAbsent';
+       src: url('../fonts/NotablyAbsentDEMO.ttf') format('truetype');
+       font-weight: normal;
+       font-style: normal;
+       font-display: swap;
+   }
 
+   :root {
+       --brand: #009DBC;
+       --muted: #8A8A8A;
+       --muted-2: #CDCDCD;
+       --max-width-recuadro: 702px;
+   }
+
+   h2 {
+       margin: 0;
+   }
+
+   body {
+       font-family: sans-serif, 'NotablyAbsent';
+       background-image: url(../img/bg.png);
+       background-position: center;
+       background-repeat: repeat;
+       background-size: auto;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+
+   }
+
+   .container {
+       width: 1000px;
+       height: auto;
+       display: flex;
+       justify-content: space-between;
+       align-items: flex-start;
+       gap: 40px;
+   }
+
+   .container .logo {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       margin-bottom: 20px;
+   }
+
+   .left {
+       width: 452px;
+       display: flex;
+       flex-direction: column;
+   }
+
+   .box-login {
+       background-image: url(../img/box-login.png);
+       width: 452px;
+       height: 247px;
+       display: flex;
+   }
+
+   .form-login {
+       display: flex;
+       flex-direction: column;
+       width: 402px;
+       padding: 20px;
+   }
+
+   .form-login h2 {
+       font-family: 'NotablyAbsent';
+       font-size: 26px;
+       font-weight: 500;
+       color: var(--brand);
+       margin: 0;
+   }
+
+   .form-login p {
+       font-size: 14px;
+       color: var(--muted);
+       margin-top: -10px;
+       margin-bottom: 15px;
+   }
+
+   .form-login input {
+       background-image: url(../img/btn-blanco.png);
+       width: 402px;
+       height: 42px;
+       font-size: 14px;
+       border: none;
+       color: var(--muted-2);
+       outline: none;
+       padding: 10px;
+       margin-top: -10px;
+   }
+
+   .form-login a {
+       font-size: 13px;
+       color: var(--muted);
+       text-decoration: none;
+       margin-top: 10px;
+       text-decoration: underline;
+       cursor: pointer;
+   }
+
+   .login-form-wrapper {
+       display: flex;
+       flex-direction: column;
+       width: 100%;
+   }
+
+   .btn-login {
+       background-image: url(../img/btn-verde.png);
+       font-family: 'NotablyAbsent';
+       width: 452px;
+       height: 47px;
+       color: white;
+       font-size: 24px;
+       line-height: 56px;
+       margin-top: 15px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       cursor: pointer;
+       border: none;
+       background-color: transparent;
+   }
+
+   .right {
+       width: 720px;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+   }
+
+   .btn-register {
+       background-image: url(../img/btn-register.png);
+       background-size: cover;
+       background-repeat: no-repeat;
+       font-family: 'NotablyAbsent';
+       width: 352px;
+       height: 102px;
+       color: white;
+       font-size: 30px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       cursor: pointer;
+   }
+
+   .social {
+       display: flex;
+       justify-content: center;
+       gap: 5px;
+       margin-top: 10px;
+       color: white;
+       font-family: 'NotablyAbsent';
+       font-size: 22px;
+       margin-bottom: 10px;
+   }
+
+   .social>div {
+       position: relative;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       cursor: pointer;
+   }
+
+   .social img {
+       position: absolute;
+       left: 20px
+   }
+
+   .social .btn-google {
+       background-image: url(../img/btn-google.png);
+       width: 182px;
+       height: 42px;
+       color: var(--muted);
+   }
+
+   .social .btn-google img {
+       left: 30px;
+   }
+
+   .social .btn-facebook {
+       background-image: url(../img/btn-facebook.png);
+       width: 182px;
+       height: 42px;
+   }
+
+   .social .btn-discord {
+       background-image: url(../img/btn-discord2.png);
+       width: 182px;
+       height: 42px;
+   }
+
+   .frank {
+       background-color: rgba(0, 0, 0, 0.555);
+       border-radius: 15px;
+       padding: 20px;
+       width: 550px;
+   }
+
+   .bocadillo {
+       background-color: #F0F0F0;
+       border-radius: 15px;
+       display: flex;
+       align-items: center;
+       margin-top: 5px;
+       font-size: 14px;
+       width: 500px;
+
+   }
+
+   .bocadillo p {
+       margin: 2px;
+       color: var(--muted);
+       margin-left: 15px;
+   }
+
+   .bocadillo p b {
+       color: var(--muted);
+       font-weight: 100;
+       font-size: 22px;
+       font-family: 'NotablyAbsent';
+   }
+
+   .tripulante-img {
+       position: absolute;
+   }
+
+   .capitan-img {
+       display: flex;
+       justify-self: right;
+       margin-bottom: -48px;
+       margin-top: 10px;
+
+   }
+
+   .right>span {
+       font-family: 'NotablyAbsent';
+       align-self: flex-start;
+       font-size: 38px;
+       color: white;
+   }
+
+   .news {
+       display: flex;
+       justify-content: center;
+       background-color: rgba(0, 0, 0, 0.555);
+       width: 555px;
+       height: 230px;
+       border-radius: 15px;
+       padding: 15px;
+
+   }
+
+   .news-item {
+       background-image: url(../img/header-noticias.png);
+       width: 600px;
+       height: 230px;
+       border-radius: 15px;
+       display: flex;
+       flex-direction: column;
+   }
+
+   .title {
+       font-family: 'NotablyAbsent';
+       font-size: 42px;
+       color: white;
+       padding: 20px;
+       margin-bottom: -10px;
+   }
+
+   .desc {
+       font-size: 16px;
+       color: white;
+       width: 400px;
+       padding-left: 20px;
+   }
+
+   .info {
+       background-color: rgba(0, 0, 0, 0.555);
+       display: flex;
+       color: white;
+       width: 555px;
+       height: 60px;
+       margin-top: auto;
+       align-items: center;
+   }
+
+   .autor {
+       font-size: 18px;
+       padding-left: 20px;
+   }
+
+   .read-more {
+       font-size: 18px;
+       margin-left: auto;
+       padding-right: 20px;
+       text-decoration: underline;
+   }
+
+   .playa {
+       background-image: url(../img/playa-arena.png);
+       position: fixed;
+       width: 905px;
+       height: 270px;
+       background-repeat: no-repeat;
+       background-size: cover;
+       margin-bottom: -700px;
+       left: -0px;
+       z-index: 1;
+   }
+
+   .barco {
+       background-image: url(../img/barco.png);
+       position: fixed;
+       width: 423px;
+       height: 277px;
+       margin-bottom: -200px;
+       margin-left: -1800px;
+
+   }
+
+   .surfer {
+       background-image: url(../img/surfer.png);
+       position: fixed;
+       width: 285px;
+       height: 199px;
+       margin-bottom: -450px;
+       margin-left: -420px;
+       z-index: 2;
+   }
+
+   .bañista {
+       background-image: url(../img/usuario1.png);
+       position: fixed;
+       width: 190px;
+       height: 103px;
+       margin-bottom: -780px;
+       margin-left: 400px;
+       z-index: 2;
+   }
