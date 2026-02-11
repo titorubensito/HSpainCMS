@@ -26,11 +26,12 @@
        display: flex;
        justify-content: center;
        align-items: center;
-
+       min-width: 1200px;
    }
 
    .container {
        width: 1000px;
+       min-width: 1000px;
        height: auto;
        display: flex;
        justify-content: space-between;
