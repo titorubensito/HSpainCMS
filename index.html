@@ -1,77 +1,102 @@
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1200, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSpain: ¡Créditos gratis, VIP y muchos eventos divertidos!</title>
-    <link rel="stylesheet" href="./assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/index_backup.css">
 </head>
 
-<body>
-    <div class="container">
-        <div class="left">
-            <div class="logo">
+<body class>
+    <div class="container flex space-between gap-40">
+        <div class="left flex-col gap-20">
+            <div class="logo flex center">
                 <img src="assets/img/Logo-base-HSP.png" alt="Logo de HSpain">
             </div>
+            <form action="#" method="POST" class="login-form-wrapper flex-col gap-15">
+                <div class="box-login aspect-16-9 flex start bg-norepeat"
+                    style="background-image: url('assets/img/box-login.png'); width:452px; height: 257px; ">
+                    <div class="form-login flex-col gap-10 p-20 ml-5">
+                        <h2 class="text-brand font-brand text-xl mb-010">Nombre de usuario</h2>
+                        <p class="text-muted text-sm font-sans mb-5">Escribe tu nombre de usuario e inicia sesión.</p>
+                        <input type="text" name="username" placeholder="Escribe tu nombre de usuario..." class="input"
+                            required>
 
-            <form action="#" method="POST" class="login-form-wrapper">
-                <div class="box-login">
-                    <div class="form-login">
-                        <h2>Nombre de usuario</h2>
-                        <p>Escribe tu nombre de usuario e inicia sesión.</p>
-                        <input type="text" name="username" placeholder="Escribe tu nombre de usuario..." required>
-                        <h2>Contraseña</h2>
-                        <p>Escribe tu contraseña para iniciar sesión.</p>
-                        <input type="password" name="password" placeholder="Escribe tu contraseña..." required>
-                        <a href="#">¿Olvidaste tu contraseña?</a>
+                        <h2 class="text-brand font-brand text-xl mb-010">Contraseña</h2>
+                        <p class="text-muted text-sm font-sans mb-5">Escribe tu contraseña para iniciar sesión.</p>
+                        <input type="password" name="password" placeholder="Escribe tu contraseña..." class="input"
+                            required>
+
+                        <a href="#" class="text-muted text-xs" style="text-decoration: underline;">¿Olvidaste tu
+                            contraseña?</a>
                     </div>
                 </div>
-                <button type="submit" class="btn-login">Iniciar sesión</button>
-            </form>
 
+                <div class="btn btn-login">Iniciar sesión</div>
+
+            </form>
         </div>
-        <div class="right">
-            <div class="btn-register">¡Crear una cuenta!</div>
-            <div class="social">
-                <div class="btn-facebook"><img src="assets/img/facebook.png" alt="Facebook">Facebook</div>
-                <div class="btn-google"><img src="assets/img/google.png" alt="Google">Google</div>
-                <div class="btn-discord"><img src="assets/img/discord.png" alt="Discord">Discord</div>
+
+
+        <div class="right flex-col center gap-20">
+
+            <div class="btn-register btn">¡Crear una cuenta!</div>
+
+            <div class="social flex center gap-5">
+                <div class="btn-facebook btn text-lg flex center gap-5">
+                    <img src="assets/img/facebook.png" alt="Facebook">
+                    Facebook
+                </div>
+                <div class="btn-google btn text-lg flex center gap-5">
+                    <img src="assets/img/google.png" alt="Google">
+                    Google
+                </div>
+                <div class="btn-discord btn text-lg flex center gap-5">
+                    <img src="assets/img/discord.png" alt="Discord">
+                    Discord
+                </div>
             </div>
-            <div class="frank">
-                <img src="assets/img/tripulante.png" alt="Frank" class="tripulante-img">
+
+            <div class="frank mb-015 ">
+                <img src="assets/img/tripulante.png" alt="Frank" style="position: absolute;">
                 <div class="bocadillo" style="justify-self: flex-end;">
                     <p><b>Tripulante:</b> ¡Hola capitán, soy nuevo! ¿De qué se trata este lugar?</p>
                 </div>
-                <img src="assets/img/capitan.png" alt="Capitán" class="capitan-img">
+                <img src="assets/img/capitan.png" alt="Capitán" style="float: right;">
+
                 <div class="bocadillo">
-                    <p><b>Capitán:</b> ¡Bienvenido a bordo! Déjame que te explique que es HSpain...</p>
+                    <p><b>Capitán:</b> ¡Hola tripulante! Déjame que te explique que es este lugar...</p>
                 </div>
                 <div class="bocadillo" style="padding: 5px;">
-                    <p>Es un mundo virtual donde podrás hacer nuevos amigos, construir tu propia sala,
-                        bailar y muchas más cosas. <b
-                            style="font-family: sans-serif; font-size: 14px; font-weight: bolder;">¡Regístrate
-                            ahora!</b></p>
+                    <p>Es un mundo virtual donde podrás hacer nuevos amigos, construir tu propia sala, bailar y muchas
+                        más cosas.
+                        <b style="font-family: sans-serif; font-size: 14px; font-weight: bolder;">¡Regístrate ahora!</b>
+                    </p>
                 </div>
             </div>
-            <span>Noticias y novedades</span>
-            <div class="news">
-                <div class="news-item">
-                    <span class="title">¡Saludos tripulantes!</span>
-                    <span class="desc">Es un placer verte disfrutar en nuestro hotel,
-                        te invitamos a participar en nuestros enventos y disfrutar
-                        de las novedades.</span>
-                    <div class="info">
-                        <span class="autor">- Administracion</span>
-                        <span class="read-more">Leer más</span>
-                    </div>
 
+            <span class="text-white font-brand text-2xl start mb-015">Noticias y novedades</span>
+
+            <div class="news">
+                <div class="news-item" style="background-image: url('assets/img/header-noticias.png');">
+                    <span class="title mb-020">¡Saludos tripulantes!</span>
+                    <span class="desc font-sans">Es un placer verte disfrutar en nuestro hotel,
+                        te invitamos a participar en nuestros eventos y disfrutar
+                        de las novedades.</span>
+                    <div class="info flex bg-black-50" style="justify-self: flex-end;">
+                        <span class="autor font-sans">- Administracion</span>
+                        <span class="read-more font-sans" style="margin-left:auto; text-decoration: underline;">Leer
+                            más</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="playa"></div>
-    <div class="barco"></div>
-    <div class="surfer"></div>
-    <div class="bañista"></div>
+    <div class="playa absolute left bottom z-01"></div>
+    <div class="barco absolute left z-02" style="bottom: 100px;"></div>
+    <div class="surfer absolute z-01" style="bottom: 100px; right: 100px;"></div>
+    <div class="bañista absolute z-01" style="bottom: 160px; left: 650px;"></div>
+
 </body>
 
 </html>
