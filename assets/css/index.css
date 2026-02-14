@@ -1,344 +1,528 @@
-   @font-face {
-       font-family: 'NotablyAbsent';
-       src: url('../fonts/NotablyAbsentDEMO.ttf') format('truetype');
-       font-weight: normal;
-       font-style: normal;
-       font-display: swap;
-   }
+/* =========================
+   FUENTES
+========================= */
+@font-face {
+    font-family: 'NotablyAbsent';
+    src: url('../fonts/NotablyAbsentDEMO.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 
-   :root {
-       --brand: #009DBC;
-       --muted: #8A8A8A;
-       --muted-2: #CDCDCD;
-       --max-width-recuadro: 702px;
-   }
+/* =========================
+   VARIABLES
+========================= */
+:root {
+    --brand: #009DBC;
+    --muted: #8A8A8A;
+    --muted-2: #CDCDCD;
+}
 
-   h2 {
-       margin: 0;
-   }
+/* =========================
+   RESET / BODY
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-   body {
-       font-family: sans-serif, 'NotablyAbsent';
-       background-image: url(../img/bg.png);
-       background-position: center;
-       background-repeat: repeat;
-       background-size: auto;
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       min-width: 1200px;
-   }
+.absolute {
+    position: absolute;
+}
 
-   .container {
-       width: 1000px;
-       min-width: 1000px;
-       height: auto;
-       display: flex;
-       justify-content: space-between;
-       align-items: flex-start;
-       gap: 40px;
-   }
+.bottom {
+    bottom: 0;
+}
 
-   .container .logo {
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       margin-bottom: 20px;
-   }
+.left {
+    left: 0;
+}
 
-   .left {
-       width: 452px;
-       display: flex;
-       flex-direction: column;
-   }
+.right {
+    right: 0;
+}
 
-   .box-login {
-       background-image: url(../img/box-login.png);
-       width: 452px;
-       height: 247px;
-       display: flex;
-   }
+.top {
+    top: 0;
+}
 
-   .form-login {
-       display: flex;
-       flex-direction: column;
-       width: 402px;
-       padding: 20px;
-   }
+.z-01 {
+    z-index: -1;
+}
 
-   .form-login h2 {
-       font-family: 'NotablyAbsent';
-       font-size: 26px;
-       font-weight: 500;
-       color: var(--brand);
-       margin: 0;
-   }
+.z-02 {
+    z-index: -2;
+}
 
-   .form-login p {
-       font-size: 14px;
-       color: var(--muted);
-       margin-top: -10px;
-       margin-bottom: 15px;
-   }
+body {
+    font-family: 'NotablyAbsent', sans-serif;
+    background-image: url('../img/bg.png');
+    background-repeat: repeat;
+    background-size: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 1200px;
+}
 
-   .form-login input {
-       background-image: url(../img/btn-blanco.png);
-       width: 402px;
-       height: 42px;
-       font-size: 14px;
-       border: none;
-       color: var(--muted-2);
-       outline: none;
-       padding: 10px;
-       margin-top: -10px;
-   }
+/* =========================
+   FLEX UTILITIES
+========================= */
+.flex {
+    display: flex;
+}
 
-   .form-login a {
-       font-size: 13px;
-       color: var(--muted);
-       text-decoration: none;
-       margin-top: 10px;
-       text-decoration: underline;
-       cursor: pointer;
-   }
+.flex-col {
+    flex-direction: column;
+}
 
-   .login-form-wrapper {
-       display: flex;
-       flex-direction: column;
-       width: 100%;
-   }
+.center {
+    justify-content: center;
+    align-items: center;
+}
 
-   .btn-login {
-       background-image: url(../img/btn-verde.png);
-       font-family: 'NotablyAbsent';
-       width: 452px;
-       height: 47px;
-       color: white;
-       font-size: 24px;
-       line-height: 56px;
-       margin-top: 15px;
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       cursor: pointer;
-       border: none;
-       background-color: transparent;
-   }
+.space-between {
+    justify-content: space-between;
+}
 
-   .right {
-       width: 720px;
-       display: flex;
-       flex-direction: column;
-       align-items: center;
-   }
+.start {
+    align-self: flex-start;
+}
 
-   .btn-register {
-       background-image: url(../img/btn-register.png);
-       background-size: cover;
-       background-repeat: no-repeat;
-       font-family: 'NotablyAbsent';
-       width: 352px;
-       height: 102px;
-       color: white;
-       font-size: 30px;
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       cursor: pointer;
-   }
+.gap-5 {
+    gap: 5px;
+}
 
-   .social {
-       display: flex;
-       justify-content: center;
-       gap: 5px;
-       margin-top: 10px;
-       color: white;
-       font-family: 'NotablyAbsent';
-       font-size: 22px;
-       margin-bottom: 10px;
-   }
+.gap-10 {
+    gap: 10px;
+}
 
-   .social>div {
-       position: relative;
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       cursor: pointer;
-   }
+.gap-20 {
+    gap: 20px;
+}
 
-   .social img {
-       position: absolute;
-       left: 20px
-   }
+.gap-40 {
+    gap: 40px;
+}
 
-   .social .btn-google {
-       background-image: url(../img/btn-google.png);
-       width: 182px;
-       height: 42px;
-       color: var(--muted);
-   }
+/* =========================
+   BACKGROUND UTILITIES
+========================= */
+.bg-cover {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
 
-   .social .btn-google img {
-       left: 30px;
-   }
+.bg-contain {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
 
-   .social .btn-facebook {
-       background-image: url(../img/btn-facebook.png);
-       width: 182px;
-       height: 42px;
-   }
+.bg-center {
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
-   .social .btn-discord {
-       background-image: url(../img/btn-discord2.png);
-       width: 182px;
-       height: 42px;
-   }
+.bg-norepeat {
+    background-repeat: no-repeat;
+}
 
-   .frank {
-       background-color: rgba(0, 0, 0, 0.555);
-       border-radius: 15px;
-       padding: 20px;
-       width: 550px;
-   }
+/* =========================
+   PROPORCIÓN / ASPECT RATIO
+========================= */
+.aspect-16-9 {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
 
-   .bocadillo {
-       background-color: #F0F0F0;
-       border-radius: 15px;
-       display: flex;
-       align-items: center;
-       margin-top: 5px;
-       font-size: 14px;
-       width: 500px;
+.aspect-4-3 {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+}
 
-   }
+.aspect-1-1 {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+}
 
-   .bocadillo p {
-       margin: 2px;
-       color: var(--muted);
-       margin-left: 15px;
-   }
+/* =========================
+   COLORES
+========================= */
+.text-white {
+    color: white;
+}
 
-   .bocadillo p b {
-       color: var(--muted);
-       font-weight: 100;
-       font-size: 22px;
-       font-family: 'NotablyAbsent';
-   }
+.text-brand {
+    color: var(--brand);
+}
 
-   .tripulante-img {
-       position: absolute;
-   }
+.text-muted {
+    color: var(--muted);
+}
 
-   .capitan-img {
-       display: flex;
-       justify-self: right;
-       margin-bottom: -48px;
-       margin-top: 10px;
+.text-muted-2 {
+    color: var(--muted-2);
+}
 
-   }
+.bg-black-50 {
+    background-color: rgba(0, 0, 0, 0.5);
+}
 
-   .right>span {
-       font-family: 'NotablyAbsent';
-       align-self: flex-start;
-       font-size: 38px;
-       color: white;
-   }
+.bg-light {
+    background-color: #F0F0F0;
+}
 
-   .news {
-       display: flex;
-       justify-content: center;
-       background-color: rgba(0, 0, 0, 0.555);
-       width: 555px;
-       height: 230px;
-       border-radius: 15px;
-       padding: 15px;
+/* =========================
+   BORDES / RADIO
+========================= */
+.rounded {
+    border-radius: 15px;
+}
 
-   }
+.rounded-sm {
+    border-radius: 5px;
+}
 
-   .news-item {
-       background-image: url(../img/header-noticias.png);
-       width: 600px;
-       height: 230px;
-       border-radius: 15px;
-       display: flex;
-       flex-direction: column;
-   }
+.rounded-lg {
+    border-radius: 25px;
+}
 
-   .title {
-       font-family: 'NotablyAbsent';
-       font-size: 42px;
-       color: white;
-       padding: 20px;
-       margin-bottom: -10px;
-   }
+/* =========================
+    TEXTOS
+========================= */
+.text-xs {
+    font-size: 12px;
+}
 
-   .desc {
-       font-size: 16px;
-       color: white;
-       width: 400px;
-       padding-left: 20px;
-   }
+.text-sm {
+    font-size: 14px;
+}
 
-   .info {
-       background-color: rgba(0, 0, 0, 0.555);
-       display: flex;
-       color: white;
-       width: 555px;
-       height: 60px;
-       margin-top: auto;
-       align-items: center;
-   }
+.text-md {
+    font-size: 16px;
+}
 
-   .autor {
-       font-size: 18px;
-       padding-left: 20px;
-   }
+.text-lg {
+    font-size: 24px;
+}
 
-   .read-more {
-       font-size: 18px;
-       margin-left: auto;
-       padding-right: 20px;
-       text-decoration: underline;
-   }
+.text-xl {
+    font-size: 30px;
+}
 
-   .playa {
-       background-image: url(../img/playa-arena.png);
-       position: fixed;
-       width: 905px;
-       height: 270px;
-       background-repeat: no-repeat;
-       background-size: cover;
-       margin-bottom: -700px;
-       left: -0px;
-       z-index: 1;
-   }
+.text-2xl {
+    font-size: 38px;
+}
 
-   .barco {
-       background-image: url(../img/barco.png);
-       position: fixed;
-       width: 423px;
-       height: 277px;
-       margin-bottom: -200px;
-       margin-left: -1800px;
+.text-3xl {
+    font-size: 42px;
+}
 
-   }
+.font-brand {
+    font-family: 'NotablyAbsent';
+    font-weight: 100;
+}
 
-   .surfer {
-       background-image: url(../img/surfer.png);
-       position: fixed;
-       width: 285px;
-       height: 199px;
-       margin-bottom: -450px;
-       margin-left: -420px;
-       z-index: 2;
-   }
+.font-sans {
+    font-family: sans-serif;
+}
 
-   .bañista {
-       background-image: url(../img/usuario1.png);
-       position: fixed;
-       width: 190px;
-       height: 103px;
-       margin-bottom: -780px;
-       margin-left: 400px;
-       z-index: 2;
-   }
+/* =========================
+   SPACING
+========================= */
+.p-5 {
+    padding: 5px;
+}
+
+.p-10 {
+    padding: 10px;
+}
+
+.p-15 {
+    padding: 15px;
+}
+
+.p-20 {
+    padding: 20px;
+}
+
+.m-5 {
+    margin: 5px;
+}
+
+.m-10 {
+    margin: 10px;
+}
+
+.m-15 {
+    margin: 15px;
+}
+
+.m-20 {
+    margin: 20px;
+}
+
+.mt-5 {
+    margin-top: 5px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-15 {
+    margin-top: 15px;
+}
+
+.mb-05 {
+    margin-bottom: -5px;
+}
+
+.mb-010 {
+    margin-bottom: -10px;
+}
+
+.mb-015 {
+    margin-bottom: -15px;
+}
+
+.mb-020 {
+    margin-bottom: -20px;
+}
+
+.mb-5 {
+    margin-bottom: 5px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-15 {
+    margin-bottom: 15px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.ml-5 {
+    margin-left: 5px;
+}
+
+.ml-10 {
+    margin-left: 10px;
+}
+
+.ml-15 {
+    margin-left: 15px;
+}
+
+.ml-20 {
+    margin-left: 20px;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn {
+    font-family: 'NotablyAbsent';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+.btn-login {
+    width: 452px;
+    height: 47px;
+    font-size: 24px;
+    background-image: url('../img/btn-verde.png');
+}
+
+.btn-register {
+    width: 352px;
+    height: 102px;
+    font-size: 30px;
+    background-image: url('../img/btn-register.png');
+    background-size: cover;
+}
+
+.btn-google {
+    width: 182px;
+    height: 42px;
+    background-image: url('../img/btn-google.png');
+    background-size: cover;
+    color: var(--muted);
+}
+
+.btn-facebook {
+    width: 182px;
+    height: 42px;
+    background-image: url('../img/btn-facebook.png');
+    background-size: cover;
+}
+
+.btn-discord {
+    width: 182px;
+    height: 42px;
+    background-image: url('../img/btn-discord2.png');
+    background-size: cover;
+}
+
+/* =========================
+   FORMULARIOS / INPUTS
+========================= */
+.input {
+    width: 402px;
+    height: 42px;
+    padding: 10px;
+    font-size: 14px;
+    border: none;
+    outline: none;
+    color: var(--muted-2);
+    background-image: url('../img/btn-blanco.png');
+    background-size: cover;
+}
+
+/* =========================
+   CONTAINERS / LAYOUT
+========================= */
+.container {
+    width: 1000px;
+    min-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.left {
+    width: 452px;
+    display: flex;
+    flex-direction: column;
+}
+
+.right {
+    width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================
+   OTROS ELEMENTOS
+========================= */
+.frank {
+    background-color: rgba(0, 0, 0, 0.555);
+    border-radius: 15px;
+    padding: 20px;
+    width: 550px;
+}
+
+.bocadillo {
+    background-color: #F0F0F0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 14px;
+    width: fit-content;
+}
+
+.bocadillo p {
+    margin: 2px;
+    color: var(--muted);
+    margin-left: 15px;
+    font-family: sans-serif;
+}
+
+.bocadillo p b {
+    color: var(--muted);
+    font-weight: 100;
+    font-size: 22px;
+    font-family: 'NotablyAbsent';
+}
+
+.news {
+    width: 555px;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.news-item {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+}
+
+.playa {
+    background-image: url(../img/playa-arena.png);
+    width: 905px;
+    height: 270px;
+}
+
+.barco {
+    background-image: url(../img/barco.png);
+    width: 423px;
+    height: 277px;
+}
+
+.surfer {
+    background-image: url(../img/surfer.png);
+    width: 285px;
+    height: 199px;
+}
+
+.bañista {
+    background-image: url(../img/usuario1.png);
+    width: 190px;
+    height: 103px;
+}
+
+.title {
+    font-family: 'NotablyAbsent';
+    font-size: 42px;
+    color: white;
+    padding: 20px;
+}
+
+.desc {
+    font-size: 16px;
+    color: white;
+    width: 400px;
+    padding-left: 20px;
+}
+
+.info {
+    background-color: rgba(0, 0, 0, 0.555);
+    display: flex;
+    color: white;
+    height: 60px;
+    margin-top: auto;
+    align-items: center;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.autor {
+    font-size: 18px;
+    padding-left: 20px;
+}
+
+.read-more {
+    font-size: 18px;
+    margin-left: auto;
+    padding-right: 20px;
+    text-decoration: underline;
+}
