@@ -1,0 +1,14 @@
+Options -MultiViews
+RewriteEngine On
+
+Options -Indexes
+
+RewriteRule ^user/register/([a-zA-Z0-9_-]+)$ register.php?ref=$1 [L,QSA]
+RewriteRule ^user/new-password/([a-zA-Z0-9_-]+)$ recover-password.php?token=$1 [L,QSA]
+
+RewriteRule ^user/register$ register.php [L]
+RewriteRule ^user/logout$ forms/auth/logout.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ forms/$1.php [L]

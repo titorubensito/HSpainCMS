@@ -351,6 +351,7 @@ body {
     height: 47px;
     font-size: 24px;
     background-image: url('../img/btn-verde.png');
+    border-radius: 6px;
 }
 
 .btn-register {
@@ -581,4 +582,9 @@ body {
     margin-left: auto;
     padding-right: 20px;
     text-decoration: underline;
+}
+
+.disabled {
+    filter: grayscale(1) !important;
+    cursor: not-allowed !important;
 }
