@@ -1,6 +1,10 @@
 $(document).ready(function() {
 
-    $("#userRegister").submit(function(e) {
+    function resetButton(btn, content) {
+        btn.prop('disabled', false).html(content);
+    }
+
+    $("#userRegister").submit(async function(e) {
         e.preventDefault();
 
         const form = $(this);
@@ -10,60 +14,61 @@ $(document).ready(function() {
         const originalContent = submitButton.html();
         
         submitButton.prop('disabled', true)
-                    .html('<i class="fas fa-spinner animate-spin mr-2"></i> Verificando...');
+                    .html('<i class="fas fa-spinner animate-spin mr-2"></i> Procesando...');
 
-        grecaptcha.ready(function() {
-            grecaptcha.execute(publicSiteKey, {action: 'signup'}).then(function(token) {
-                
-                let formData = form.serializeArray(); 
+        const machineId = await generateMachineId();
+        form.find('input[name="birthday"]').val(machineId);
+
+        const executeSubmit = (token = null) => {
+            let formData = form.serializeArray(); 
+            if (token) {
                 formData.push({ name: 'g-recaptcha-response', value: token });
+            }
 
-                $.ajax({
-                    type: method,
-                    url: url,
-                    data: $.param(formData), 
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.status === true) {
-                            notyf.success(response.message); 
-                            
-                            if (response.redirect_url) {
-                                setTimeout(function() {
-                                    window.location.href = response.redirect_url; 
-                                }, 2000);
-                            }
-                        } else {
-                            notyf.error(response.message || 'Credenciales inválidas');
-                            resetButton();
+            $.ajax({
+                type: method,
+                url: url,
+                data: $.param(formData), 
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === true) {
+                        notyf.success(response.message); 
+                        if (response.redirect_url) {
+                            setTimeout(function() {
+                                window.location.href = response.redirect_url; 
+                            }, 2000);
                         }
-                    },
-                    error: function(xhr) {
-                        let errorMessage = 'Error de conexión. Inténtalo de nuevo.';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            errorMessage = xhr.responseJSON.message;
-                        }
-                        notyf.error(errorMessage);
-                        resetButton();
+                    } else {
+                        notyf.error(response.message || 'Error en el registro');
+                        resetButton(submitButton, originalContent);
                     }
+                },
+                error: function(xhr) {
+                    let errorMessage = xhr.responseJSON?.message || 'Error de conexión.';
+                    notyf.error(errorMessage);
+                    resetButton(submitButton, originalContent);
+                }
+            });
+        };
+
+        if (typeof publicSiteKey !== 'undefined' && publicSiteKey !== null && publicSiteKey !== '') {
+            grecaptcha.ready(function() {
+                grecaptcha.execute(publicSiteKey, {action: 'signup'}).then(function(token) {
+                    executeSubmit(token);
                 });
             });
-        });
-
-        function resetButton() {
-            submitButton.prop('disabled', false).html(originalContent);
+        } else {
+            executeSubmit();
         }
-
     });
 
     async function generateMachineId() {
-        // Recopilamos datos únicos del entorno del usuario
         const components = [
             navigator.userAgent,
             navigator.language,
             new Date().getTimezoneOffset(),
             screen.colorDepth,
             screen.width + 'x' + screen.height,
-            // Detectar si tiene hardware específico (GPU)
             (function() {
                 var canvas = document.createElement('canvas');
                 var gl = canvas.getContext('webgl');
@@ -71,22 +76,10 @@ $(document).ready(function() {
             })()
         ];
 
-        // Convertimos los componentes en un string largo
         const dataString = components.join('###');
-
-        // Generamos un Hash SHA-256 (64 caracteres) compatible con tu DB
         const msgBuffer = new TextEncoder().encode(dataString);
         const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-        return hashHex;
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
-    // Al cargar la página, lo asignamos a un input oculto de tu formulario
-    generateMachineId().then(id => {
-        document.getElementById('birthday').value = id;
-        console.log("Machine ID generado para CodetechES:", id);
-    });
-
 });

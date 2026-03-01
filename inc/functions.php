@@ -2,24 +2,18 @@
 
     function user($id, $columna = null) {
         global $conn;
-
         if (empty($id)) return null;
 
-        $user_id = mysqli_real_escape_string($conn, $id);
+        $stmt = $conn->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
+        $stmt->execute([$id]);
+        $userData = $stmt->fetch();
 
-        $query = "SELECT * FROM users WHERE id = '$user_id' LIMIT 1";
-        $result = mysqli_query($conn, $query);
-
-        if ($result && mysqli_num_rows($result) > 0) {
-            $userData = mysqli_fetch_assoc($result);
-
+        if ($userData) {
             if ($columna !== null) {
-                return isset($userData[$columna]) ? $userData[$columna] : 'Columna no encontrada';
+                return $userData[$columna] ?? 'Columna no encontrada';
             }
-
             return $userData;
         }
-
         return null;
     }
 

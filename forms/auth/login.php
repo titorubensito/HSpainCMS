@@ -9,26 +9,42 @@
     $machine_id = $_POST['machine_id'] ?? 'unknown'; 
     $user_ip    = $_SERVER['REMOTE_ADDR'];
 
+    $login_enabled       = $config['modules']['login'] ?? true;
+    $staff_login_enabled = $config['modules']['login_staff'] ?? false;
+
+    if (!$login_enabled && !$staff_login_enabled) {
+        msg(false, 'El inicio de sesión está totalmente deshabilitado.');
+    }
+
     if (empty($username) || empty($password)) msg(false, 'Campos obligatorios vacíos');
 
-    $ch = curl_init("https://www.google.com/recaptcha/api/siteverify");
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, [
-        'secret'   => $config['google']['captcha']['secret'],
-        'response' => $token
-    ]);
-    $captcha_res = json_decode(curl_exec($ch));
-    if (!$captcha_res->success || $captcha_res->score < 0.5) {
-        msg(false, 'Error de validación de seguridad.');
+    $captcha_secret = $config['google']['captcha']['secret'] ?? null;
+    if (!empty($captcha_secret)) {
+        $ch = curl_init("https://www.google.com/recaptcha/api/siteverify");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, [
+            'secret'   => $captcha_secret,
+            'response' => $token
+        ]);
+        $captcha_res = json_decode(curl_exec($ch));
+        if (!$captcha_res || !$captcha_res->success || ($captcha_res->score ?? 0) < 0.5) {
+            msg(false, 'Error de seguridad reCAPTCHA.');
+        }
     }
 
     try {
-        $stmt = $conn->prepare("SELECT id, username, password, ip_register, machine_id FROM users WHERE username = ? LIMIT 1");
+        $stmt = $conn->prepare("SELECT id, username, password, rank, machine_id FROM users WHERE username = ? LIMIT 1");
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
             
+            if (!$login_enabled && $staff_login_enabled) {
+                if ($user['rank'] <= 1) {
+                    msg(false, 'El acceso está restringido solo a miembros del Staff.');
+                }
+            }
+
             $ban_check = $conn->prepare("
                 SELECT ban_reason, ban_expire 
                 FROM bans 
@@ -61,5 +77,5 @@
         error_log($e->getMessage());
         msg(false, 'Error crítico de base de datos.');
     }
-
+    
 ?>

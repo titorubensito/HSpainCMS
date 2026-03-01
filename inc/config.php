@@ -6,6 +6,14 @@
             "url"      => "http://localhost",
             "version"  => "1.0.1",
             "desc"     => "¡Créditos gratis, VIP y muchos eventos divertidos!",
+            "logo"     => "https://i.imgur.com/rTH0tcO.png"
+        ],
+        "modules" => [
+            "reset-password" => true,
+            "login" => false,
+            "login_staff" => true,
+            "register" => true,
+            "logout" => true
         ],
         "user_defaults" => [
             "real_name" => "HSpainCMS",
@@ -28,10 +36,16 @@
         "google" => [
             "captcha" => [
                 "theme" => "light",
-                "public" => "6LfsVxUsAAAAAFk55huBFaWODUejAM5xzc-oG_1W",
-                "secret" => "6LfsVxUsAAAAAJxJhDBCsjYwDht46HQ3nIoM9hOc"
+                // "public" => "6LfsVxUsAAAAAFk55huBFaWODUejAM5xzc-oG_1W",
+                // "secret" => "6LfsVxUsAAAAAJxJhDBCsjYwDht46HQ3nIoM9hOc"
+                "public" => null,
+                "secret" => null,
             ],
             "tag" => "G-LLLG2BCTX8"
+        ],
+        "email" => [
+            "api" => "re_bD2vRLeK_Fw1HKuRf5s7P9AEfA4FdQ7Pq",
+            "noreply" => "resend@hlat.me"
         ],
         "timezone" => "Europe/Madrid"
     ];

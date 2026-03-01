@@ -1,0 +1,10 @@
+# Dependencias de PHP (Composer)
+/vendor/
+composer.lock
+
+# Archivos del sistema y temporales
+.DS_Store
+Thumbs.db
+
+# Logs de error
+*.log

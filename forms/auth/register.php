@@ -13,6 +13,10 @@
     $user_ip          = $_SERVER['REMOTE_ADDR'];
     $time             = time();
 
+    if (($config['modules']['register'] ?? true) === false) {
+        msg(false, 'El registro está deshabilitado actualmente.');
+    }
+
     if (empty($username) || empty($email) || empty($password)) {
         msg(false, 'Todos los campos son obligatorios.');
     }
@@ -21,15 +25,20 @@
         msg(false, 'Las contraseñas no coinciden.');
     }
 
-    $ch = curl_init("https://www.google.com/recaptcha/api/siteverify");
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, [
-        'secret'   => $config['google']['captcha']['secret'],
-        'response' => $token
-    ]);
-    $captcha_res = json_decode(curl_exec($ch));
-    if (!$captcha_res->success || $captcha_res->score < 0.5) {
-        msg(false, 'Error de seguridad reCAPTCHA.');
+    $captcha_secret = $config['google']['captcha']['secret'] ?? null;
+
+    if (!empty($captcha_secret)) {
+        $ch = curl_init("https://www.google.com/recaptcha/api/siteverify");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, [
+            'secret'   => $captcha_secret,
+            'response' => $token
+        ]);
+        $captcha_res = json_decode(curl_exec($ch));
+
+        if (!$captcha_res || !$captcha_res->success || ($captcha_res->score ?? 0) < 0.5) {
+            msg(false, 'Error de seguridad reCAPTCHA.');
+        }
     }
 
     try {
