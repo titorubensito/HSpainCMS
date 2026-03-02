@@ -1,0 +1,47 @@
+[
+    {
+        "id": 5,
+        "title": "Actualización del Sistema",
+        "slug": "mantenimiento-finalizado",
+        "short_story": "Hemos mejorado la estabilidad del servidor y corregido errores en los wireds. ¡A jugar!",
+        "image": "https:\/\/images.habbo.com\/web_images\/habbo-web-articles\/lpromo_Aug25.png",
+        "timestamp": 1772361502,
+        "author": "Z3RO"
+    },
+    {
+        "id": 4,
+        "title": "Nuevos Raros en Catálogo",
+        "slug": "nuevos-raros-semanales",
+        "short_story": "Llegan los Furnis de Cristal. Solo estarán disponibles durante 48 horas. ¡No te quedes sin el tuyo!",
+        "image": null,
+        "timestamp": 1772365102,
+        "author": "Z3RO"
+    },
+    {
+        "id": 3,
+        "title": "Evento: La Cacería del Pato",
+        "slug": "evento-caceria-pato",
+        "short_story": "¡Un pato gigante ha invadido el recibidor! Encuéntralo y gana una placa exclusiva y 50 diamantes.",
+        "image": null,
+        "timestamp": 1772368702,
+        "author": "Z3RO"
+    },
+    {
+        "id": 2,
+        "title": "Buscamos nuevos Staffs",
+        "slug": "busqueda-de-staffs",
+        "short_story": "¿Quieres formar parte del equipo? Abrimos vacantes para Moderadores y Guías. ¡Postúlate ya!",
+        "image": null,
+        "timestamp": 1772372302,
+        "author": "Z3RO"
+    },
+    {
+        "id": 1,
+        "title": "¡Bienvenidos a la nueva era!",
+        "slug": "bienvenidos-nueva-era",
+        "short_story": "Estamos emocionados de abrir nuestras puertas. ¡Descubre todo lo que tenemos preparado para ti!",
+        "image": null,
+        "timestamp": 1772375902,
+        "author": "Z3RO"
+    }
+]

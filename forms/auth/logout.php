@@ -5,6 +5,7 @@
 
     if(isset($_SESSION['id'])){
 
+        cms_log('user_logout');
         session_unset();
         session_destroy();
 

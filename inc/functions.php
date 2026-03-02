@@ -40,4 +40,35 @@
         return sprintf('%s-%s-%s-SSO', $prefix, $version, $randomPart);
     }
 
+    function cms_log($action, $data = null) {
+        global $conn;
+
+        $user_id    = $_SESSION['id'] ?? null;
+        $ip         = $_SERVER['REMOTE_ADDR'];
+        $timestamp  = time();
+        
+        if ($data === null) {
+            $data = $_POST;
+        }
+
+        if (is_array($data)) {
+            $sensitive_fields = ['password', 'confirm_password', 'old_password', 'new_password'];
+            foreach ($sensitive_fields as $field) {
+                if (isset($data[$field])) {
+                    $data[$field] = '********';
+                }
+            }
+            $data = json_encode($data, JSON_UNESCAPED_UNICODE);
+        }
+
+        $machine_id = $_POST['machine_id'] ?? ($_POST['birthday'] ?? 'unknown');
+
+        try {
+            $stmt = $conn->prepare("INSERT INTO cms_logs (user_id, action, ip, machine_id, data, timestamp) VALUES (?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$user_id, $action, $ip, $machine_id, $data, $timestamp]);
+        } catch (Exception $e) {
+            error_log("Error en cms_log: " . $e->getMessage());
+        }
+    }
+
 ?>

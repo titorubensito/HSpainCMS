@@ -66,7 +66,7 @@
             session_regenerate_id(true);
             $_SESSION['id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
-
+            cms_log('user_login');
             msg(true, "¡Bienvenido!", $config['site']['url'] . '/me');
 
         } else {

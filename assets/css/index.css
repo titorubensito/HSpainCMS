@@ -497,6 +497,7 @@ body {
     display: flex;
     flex-direction: column;
     border-radius: 15px;
+    background-size: cover !important;
 }
 /* =========================
    ELEMENTOS ESPECÍFICOS

@@ -60,7 +60,7 @@
         $burnToken->execute([$resetData['id']]);
 
         $conn->commit();
-
+        cms_log('user_reset_change_password');
         msg(true, '¡Contraseña cambiada!', $config['site']['url']);
 
     } catch (PDOException $e) {
