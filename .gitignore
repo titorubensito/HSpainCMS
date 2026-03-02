@@ -1,5 +1,5 @@
 # Dependencias de PHP (Composer)
-/vendor/
+vendor/
 composer.lock
 
 # Archivos del sistema y temporales
@@ -8,3 +8,11 @@ Thumbs.db
 
 # Logs de error
 *.log
+
+# Carpetas del proyecto a ignorar
+/nitro/
+/gamedataold/
+/client/
+
+# Archivos de configuración web
+web.config
