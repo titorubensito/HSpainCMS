@@ -130,7 +130,7 @@
             session_regenerate_id(true);
             $_SESSION['id'] = $new_id;
             $_SESSION['sso'] = $current_sso;
-
+            cms_log('user_register');
             msg(true, "¡Bienvenido, {$username}! Tu cuenta ha sido creada.", $config['site']['url'] . '/me');
         }
 

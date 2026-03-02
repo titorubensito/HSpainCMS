@@ -4,7 +4,7 @@
         "site" => [
             "name"     => "HSpain",
             "url"      => "http://localhost",
-            "version"  => "1.0.1",
+            "version"  => "1.0.3",
             "desc"     => "¡Créditos gratis, VIP y muchos eventos divertidos!",
             "logo"     => "https://i.imgur.com/rTH0tcO.png"
         ],

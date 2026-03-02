@@ -1,0 +1,155 @@
+<?php
+    // Cargamos el núcleo
+    require_once __DIR__ . '/core.php';
+
+    // Configuración de seguridad
+    $cron_key = "HabboSpain2026"; 
+    // if(($_GET['key'] ?? '') !== $cron_key) {
+    //     die("Acceso denegado.");
+    // }
+
+    // Estilos visuales
+    echo '<style>
+            body { font-family: "Courier New", monospace; background: #1a1a1a; color: #eee; padding: 20px; }
+            .green { color: #2ecc71; font-weight: bold; }
+            .red { color: #e74c3c; font-weight: bold; }
+            .info { color: #3498db; }
+          </style>';
+
+    echo "<h2>HSpain Engine - JSON Generator</h2>";
+
+    function saveCronJson($filename, $data) {
+        $directory = JSON_PATH; 
+        $fullPath = $directory . $filename;
+        if (!is_dir($directory)) {
+            mkdir($directory, 0777, true);
+        }
+        
+        $json_data = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        
+        if (file_put_contents($fullPath, $json_data)) {
+            echo "<span class='green'>[OK]</span> Archivo generado: <span class='info'>$filename</span><br>";
+        } else {
+            echo "<span class='red'>[ERROR]</span> No se pudo escribir en: $fullPath<br>";
+        }
+    }
+
+    // ESTADÍSTICAS GENERALES
+    try {
+        $serverStats = [
+            "online" => $conn->query("SELECT COUNT(*) FROM users WHERE online = '1'")->fetchColumn(),
+            "users"  => $conn->query("SELECT COUNT(*) FROM users")->fetchColumn(),
+            "rooms"  => $conn->query("SELECT COUNT(*) FROM rooms")->fetchColumn(),
+            "guilds" => $conn->query("SELECT COUNT(*) FROM guilds")->fetchColumn(),
+            "time"   => time()
+        ];
+        saveCronJson("hotel_stats.json", $serverStats);
+    } catch (Exception $e) { echo "Error en Stats: " . $e->getMessage() . "<br>"; }
+
+
+    // TOP 50 USUARIOS - Riqueza
+    try {
+        $sql = "SELECT username, look, motto, credits FROM users 
+                WHERE rank < 7 
+                ORDER BY credits DESC LIMIT 50";
+        $players = $conn->query($sql)->fetchAll();
+        saveCronJson("credits_ranking.json", $players);
+    } catch (Exception $e) { echo "Error en Ranking Créditos: " . $e->getMessage() . "<br>"; }
+
+
+    // TOP 50 USUARIOS - Respetos
+    try {
+        $sql = "SELECT u.username, u.look, s.respects_received 
+                FROM users u
+                INNER JOIN users_settings s ON u.id = s.user_id 
+                WHERE s.respects_received > 0 AND u.rank < 7
+                ORDER BY s.respects_received DESC 
+                LIMIT 50";
+                
+        $stmt = $conn->query($sql);
+        $respects = $stmt->fetchAll();
+        
+        saveCronJson("respects_ranking.json", $respects);
+    } catch (Exception $e) { 
+        echo "<span class='red'>[ERROR]</span> Ranking Respetos: " . $e->getMessage() . "<br>"; 
+    }
+
+    // SALAS MÁS POPULARES
+    try {
+        $sql = "SELECT id, name, owner_name, users, users_max 
+                FROM rooms 
+                WHERE users > 0 
+                ORDER BY users DESC LIMIT 50";
+        $rooms = $conn->query($sql)->fetchAll();
+        saveCronJson("popular_rooms.json", $rooms);
+    } catch (Exception $e) { echo "Error en Salas: " . $e->getMessage() . "<br>"; }
+
+
+    // ÚLTIMAS NOTICIAS
+    try {
+        $sql = "SELECT n.id, n.title, n.slug, n.short_story, n.image, n.timestamp, u.username as author
+                FROM cms_news n 
+                INNER JOIN users u ON u.id = n.user_id 
+                WHERE n.status = 'published' 
+                ORDER BY n.id DESC LIMIT 10"; 
+                
+        $news = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+        saveCronJson("news.json", $news);
+    } catch (Exception $e) { 
+        echo "Error en News: " . $e->getMessage(); 
+    }
+
+    // RANKING DE REFERIDOS
+    try {
+        $sql = "SELECT u.username, u.look, COUNT(r.id) as total_referrals 
+                FROM users u
+                INNER JOIN users_referrals r ON u.id = r.referrer_id 
+                WHERE u.rank < 7
+                GROUP BY u.id 
+                ORDER BY total_referrals DESC 
+                LIMIT 50";
+                
+        $referrals = $conn->query($sql)->fetchAll();
+        saveCronJson("referrals_ranking.json", $referrals);
+    } catch (Exception $e) { echo "Error en Ranking Referidos: " . $e->getMessage() . "<br>"; }
+
+    // RANKING DE OTRAS MONEDAS
+    // Tipos comunes: 0 = Duckets, 5 = Diamantes, 101..105 = Estacionales/Puntos
+    try {
+        $stmtSettings = $conn->prepare("SELECT `value` FROM `emulator_settings` WHERE `key` = 'seasonal.types' LIMIT 1");
+        $stmtSettings->execute();
+        $settingsRow = $stmtSettings->fetch();
+
+        if ($settingsRow) {
+            $currency_types = explode(';', $settingsRow['value']);
+            
+            $currency_types = array_map('trim', $currency_types);
+
+            foreach ($currency_types as $type) {
+                if ($type === "") continue;
+
+                $sqlCurrency = "SELECT u.username, u.look, c.amount 
+                                FROM users u 
+                                INNER JOIN users_currency c ON u.id = c.user_id 
+                                WHERE c.type = ? AND u.rank < 7 AND c.amount > 0
+                                ORDER BY c.amount DESC LIMIT 50";
+                
+                $stmtCurrency = $conn->prepare($sqlCurrency);
+                $stmtCurrency->execute([$type]);
+                $data = $stmtCurrency->fetchAll();
+                
+                if (!empty($data)) {
+                    saveCronJson("currency_{$type}_ranking.json", $data);
+                }
+            }
+            echo "<span class='green'>[OK]</span> Procesadas monedas desde DB: <span class='info'>" . $settingsRow['value'] . "</span><br>";
+        } else {
+            echo "<span class='red'>[ERROR]</span> No se encontró la configuración 'seasonal.types' en emulator_settings.<br>";
+        }
+
+    } catch (Exception $e) { 
+        echo "<span class='red'>[ERROR]</span> Fallo al procesar monedas dinámicas: " . $e->getMessage() . "<br>"; 
+    }
+
+    echo "<br><p class='info'>Cron finalizado: " . date('Y-m-d H:i:s') . "</p>";
+?>

@@ -5,10 +5,17 @@ Options -Indexes
 
 RewriteRule ^user/register/([a-zA-Z0-9_-]+)$ register.php?ref=$1 [L,QSA]
 RewriteRule ^user/register$ register.php [L]
+RewriteRule ^me$ me.php [L]
 
 RewriteRule ^user/logout$ forms/auth/logout.php [L]
 
 RewriteRule ^user/reset/([a-zA-Z0-9_-]+)$ reset-password.php?token=$1 [L,QSA]
+
+RewriteRule ^news/([a-zA-Z0-9_-]+)$ news_view.php?slug=$1 [L,QSA]
+
+RewriteRule ^client/room/(.+)$ client.php?room=$1 [L,QSA]
+RewriteRule ^client/friend/(.+)$ client.php?friend=$1 [L,QSA]
+RewriteRule ^client$ client.php [L]
 
 
 RewriteCond %{REQUEST_FILENAME} !-f

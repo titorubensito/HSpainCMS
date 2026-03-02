@@ -110,7 +110,7 @@
                 'html' => $htmlContent
             ]);
         }
-
+        cms_log('user_reset_password');
         echo json_encode(['status' => 'success', 'message' => $response_msg]);
 
     } catch (Exception $e) {
