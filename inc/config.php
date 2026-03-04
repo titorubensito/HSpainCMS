@@ -3,7 +3,7 @@
     $config = [
         "site" => [
             "name"     => "HSpain",
-            "url"      => "http://localhost",
+            "url"      => "https://hspain.es",
             "version"  => "1.0.3",
             "desc"     => "¡Créditos gratis, VIP y muchos eventos divertidos!",
             "logo"     => "https://i.imgur.com/rTH0tcO.png"
@@ -12,7 +12,7 @@
             "reset-password" => true,
             "login" => false,
             "login_staff" => true,
-            "register" => true,
+            "register" => false,
             "logout" => true
         ],
         "user_defaults" => [
@@ -29,8 +29,8 @@
         "db" => [
             "host"    => "localhost",
             "user"    => "root",
-            "pass"    => "",
-            "name"    => "hspain",
+            "pass"    => "hspain2026",
+            "name"    => "holodb",
             "charset" => "utf8mb4"
         ],
         "google" => [
