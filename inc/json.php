@@ -5,6 +5,7 @@
     $json = [
         'stats'      => JSON_PATH . 'hotel_stats.json',
         'news'       => JSON_PATH . 'news.json',
+        'events'     => JSON_PATH . 'last_events.json',
         'credits'    => JSON_PATH . 'credits_ranking.json',
         'respects'   => JSON_PATH . 'respects_ranking.json',
         'rooms'      => JSON_PATH . 'popular_rooms.json',

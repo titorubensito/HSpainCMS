@@ -175,6 +175,10 @@ body {
     gap: 10px;
 }
 
+.me-banners-row a {
+    text-decoration: none;
+}
+
 .me-banner-reto {
     background: url('../img/banner-retos.png');
     padding: 20px;
@@ -561,6 +565,11 @@ body {
     align-content: center;
     justify-content: center;
     width: 100px;
+}
+
+a.me-news-read-more {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
 }
 
 .me-news-read-more span {
