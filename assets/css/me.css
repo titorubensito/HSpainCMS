@@ -1,0 +1,749 @@
+/* ============================================
+   SEGOE UI FONTS
+   ============================================ */
+@font-face {
+    font-family: 'Segoe UI Bold';
+    src: url('../fonts/Segoe UI Bold-3aa88e9176fb994614eed0a3bdcb8d4f.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: auto;
+}
+@font-face {
+    font-family: 'Segoe UI Bold Italic';
+    src: url('../fonts/Segoe UI Bold Italic-83fc18df45911f0199ce18b7f25e7d6e.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: auto;
+}
+@font-face {
+    font-family: 'Segoe UI Italic';
+    src: url('../fonts/Segoe UI Italic-47be3e4d778873ded8ff3dd9424990ae.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: auto;
+}
+@font-face {
+    font-family: 'Segoe UI Regular';
+    src: url('../fonts/Segoe UI Regular-8a65a6abd1854a63a80671c34820c632.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: auto;
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+body {
+    background: url('../img/bg-web.png');
+    color: rgb(29, 29, 29);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.me-header {
+    height: 300px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 0;
+    background: url('../img/bg-mantenimiento.png'), rgb(131, 216, 255);
+}
+
+.me-nav {
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    padding: 6px;
+    border-style: none;
+    border-bottom-width: 0;
+    background: #ECECEC;
+    box-shadow: 0px 3px 6px;
+    width: 830px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.me-nav .nav-link {
+    font-family: Poppins, sans-serif;
+    color: rgb(111, 111, 111);
+    font-weight: bold;
+    font-size: 18px;
+    border-right: 2px solid rgb(222, 226, 230);
+}
+
+.me-nav .nav-link.active {
+    background: rgba(39, 142, 190, 0);
+}
+
+.me-nav .nav-link.no-border {
+    border-right: none;
+}
+
+.img-nav {
+    margin-right: 4px;
+    margin-top: -3px;
+}
+
+.me-logo-area {
+    width: 477px;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    align-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.me-logo-subtitle {
+    background: rgba(0, 0, 0, 0.19);
+    padding: 4px;
+    width: 287px;
+    border-radius: 5px;
+    color: rgb(255, 255, 255);
+    text-align: center;
+}
+
+/* ============================================
+   WELCOME BAR
+   ============================================ */
+.me-welcome-bar {
+    width: 1150px;
+    background: #ECECEC;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px;
+    justify-self: center;
+    border-radius: 5px;
+    gap: 10px;
+    box-shadow: 2px 2px 8px rgb(0, 0, 0);
+    margin-top: -32px;
+}
+
+.me-welcome-bar .welcome-img {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+.me-welcome-bar .welcome-text {
+    color: rgb(111, 111, 111);
+}
+
+.me-btn-enter {
+    height: 49px;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(#00B91F 49%, black 50%, #009B11 50%);
+    font-size: 19px;
+    border-color: #000000;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.me-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.me-content-inner {
+    width: 1150px;
+    display: flex;
+    align-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ============================================
+   BANNERS ROW
+   ============================================ */
+.me-banners-row {
+    width: 100%;
+    height: 78px;
+    display: flex;
+    gap: 10px;
+}
+
+.me-banner-reto {
+    background: url('../img/banner-retos.png');
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 300px;
+}
+
+.me-banner-reto-text {
+    display: flex;
+    flex-direction: column;
+    color: rgb(255, 255, 255);
+}
+
+.me-banner-reto-text .title {
+    font-weight: bold;
+}
+
+.me-banner-reto-text .subtitle {
+    font-size: 13px;
+    font-family: 'Segoe UI';
+}
+
+/* ============================================
+   USER DATA CONTAINER
+   ============================================ */
+.me-user-container {
+    height: 200px;
+    background: url('../img/contenedor-datos-usuario.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding: 10px 0 20px 20px;
+    gap: 15px;
+    margin-bottom: 5px;
+    max-width: 480px;
+    width: 480px;
+    filter: brightness(107%) contrast(125%);
+}
+
+.me-user-info {
+    display: flex;
+    align-items: center;
+    background: url('../img/imagen-base-usuario.png') no-repeat;
+    width: 310px;
+    margin-top: 10px;
+}
+
+.me-user-avatar {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.me-user-avatar .keko-img {
+    margin-bottom: -24px;
+    z-index: 1;
+}
+
+.me-user-details {
+    width: 65%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.me-user-name {
+    color: rgb(255, 255, 255);
+    font-size: 21px;
+    font-family: 'Segoe UI Bold';
+}
+
+.me-user-status-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.me-user-status-row span {
+    color: rgb(255, 255, 255);
+}
+
+.me-connection-box {
+    background: url('../img/recuadro-conexion.png');
+    width: 170px;
+    height: 45px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.me-connection-row {
+    display: flex;
+    height: 20px;
+    gap: 5px;
+    align-items: center;
+}
+
+.me-connection-label {
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+}
+
+.me-connection-label .normal {
+    font-weight: normal;
+}
+
+.me-connection-time {
+    font-style: italic;
+    font-size: 13px;
+    color: rgb(190, 190, 190);
+}
+
+.me-btn-enter-user {
+    height: 49px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(#00B91F 49%, black 50%, #009B11 50%);
+    font-size: 19px;
+    border-color: #000000;
+    width: 100%;
+    font-family: 'Segoe UI Bold';
+}
+
+/* ============================================
+   BALANCE PANEL
+   ============================================ */
+.me-user-balance {
+    width: 129px;
+    height: 177px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.me-balance-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.me-balance-title span {
+    color: rgb(231, 231, 231);
+    font-size: 18px;
+    font-family: 'Segoe UI Bold';
+}
+
+.me-balance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.me-balance-item {
+    display: flex;
+    color: rgb(255, 255, 255);
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+}
+
+.me-balance-item-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.me-balance-item-text span {
+    color: rgb(231, 231, 231);
+}
+
+.me-balance-item-text .value {
+    font-family: 'Segoe UI Bold';
+}
+
+.me-user-actions {
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.me-btn-icon {
+    width: 37px;
+    height: 37px;
+    border: none;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.me-btn-exit    { background-image: url('../img/exit.png'); }
+.me-btn-help    { background-image: url('../img/help.png'); }
+.me-btn-settings { background-image: url('../img/ajustes.png'); }
+
+/* ============================================
+   COMMON SECTION HEADER
+   ============================================ */
+.me-section-header {
+    align-self: start;
+    width: 100%;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+
+.me-section-header.h39 {
+    height: 39px;
+}
+
+.me-section-header.with-margin {
+    margin-bottom: 5px;
+}
+
+.me-section-header-inner {
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.me-section-header-inner.with-padding {
+    padding: 10px;
+    gap: 10px;
+    height: 39px;
+}
+
+.me-section-header-inner.with-padding-40 {
+    padding: 10px;
+    gap: 10px;
+    height: 40px;
+}
+
+.me-section-title {
+    font-size: 18px;
+    font-family: 'Segoe UI Bold';
+    color: rgb(255, 255, 255);
+}
+
+/* ============================================
+   ONLINE FRIENDS
+   ============================================ */
+.me-friends-online-container {
+    width: 175px;
+    padding: 10px;
+    padding-top: 0;
+    background: url('../img/contenedor-amigos-en-linea.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 200px;
+}
+
+.me-friend-online-item {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.me-friend-avatar-box {
+    height: 43px;
+    width: 52px;
+    background: #006DA3;
+    border-radius: 5px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    border: 1px solid #00ADF5;
+}
+
+.me-online-indicator {
+    margin-top: 0;
+    margin-bottom: 33px;
+    margin-right: -11px;
+}
+
+.me-friend-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+}
+
+.me-friend-label .name {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+}
+
+.me-friend-label .status {
+    color: rgb(0, 150, 214);
+}
+
+/* ============================================
+   NEWS
+   ============================================ */
+.me-news-container {
+    width: 460px;
+    padding: 20px;
+    background: url('../img/contenedor-base-noticias.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 200px;
+}
+
+.me-news-promo {
+    background: url('../img/promo_jetset.png') right / auto no-repeat;
+    height: 200px;
+    display: flex;
+    border-radius: 8px;
+    flex-flow: wrap;
+}
+
+.me-news-title-bar {
+    width: 100%;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.63);
+    display: flex;
+    align-items: center;
+    padding: 22px;
+    border-radius: 8px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.me-news-title-text {
+    color: rgb(255, 255, 255);
+    font-size: 27px;
+    font-family: 'Segoe UI Bold';
+    font-weight: normal;
+}
+
+.me-news-body {
+    color: rgb(255, 255, 255);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.me-news-description {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.63);
+    padding: 8px;
+    max-height: 80px;
+}
+
+.me-news-description .desc-title {
+    font-family: 'Segoe UI Bold';
+    font-weight: normal;
+}
+
+.me-news-description .desc-text {
+    font-size: 15px;
+}
+
+.me-news-read-more {
+    align-self: self-end;
+    padding: 5px;
+    background: rgba(0, 0, 0, 0.63);
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    width: 100px;
+}
+
+.me-news-read-more span {
+    text-decoration: underline;
+}
+
+/* ============================================
+   MY FRIENDS
+   ============================================ */
+.me-my-friends-container {
+    width: 230px;
+    padding: 10px;
+    padding-top: 0;
+    background: url('../img/contenedor-tus-amigos.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 215px;
+}
+
+.me-friends-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    max-height: 155px;
+    padding: 10px 0 0 7px;
+}
+
+.me-friend-box {
+    height: 43px;
+    width: 45px;
+    background: #006DA3;
+    border-radius: 5px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    border: 1px solid #00ADF5;
+}
+
+.me-friend-box.offline {
+    opacity: 0.54;
+}
+
+/* ============================================
+   DAILY ACHIEVEMENTS
+   ============================================ */
+.me-achievements-container {
+    width: 425px;
+    padding: 6px;
+    padding-top: 0;
+    background: url('../img/contenedor-logros-diarios.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 215px;
+}
+
+.me-achievements-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.me-achievement-item {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 4px;
+    flex: 0 0 calc(50% - 10px);
+    padding: 2px;
+}
+
+.me-achievement-item.completed {
+    background: rgba(67, 169, 254, 0.44);
+}
+
+.me-achievement-item.incomplete {
+    background: rgba(4, 37, 64, 0.58);
+}
+
+.me-achievement-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.me-achievement-text .name {
+    font-size: 14px;
+    font-family: 'Segoe UI Bold';
+    color: rgb(255, 255, 255);
+}
+
+.me-achievement-text .ach-progress {
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+}
+
+/* ============================================
+   MY BADGES
+   ============================================ */
+.me-badges-container {
+    width: 230px;
+    padding: 10px;
+    padding-top: 0;
+    background: url('../img/contenedor-tus-amigos.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 215px;
+}
+
+.me-badges-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    max-height: 155px;
+    padding: 10px 0 0 7px;
+}
+
+.me-badge-box {
+    height: 45px;
+    width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.me-badge-box.filled {
+    background: url('../img/box-light.png') center no-repeat;
+}
+
+.me-badge-box.empty {
+    background: url('../img/box-dark.png') center no-repeat;
+}
+
+/* ============================================
+   MENTIONS
+   ============================================ */
+.me-mentions-container {
+    width: 216px;
+    padding: 10px;
+    padding-top: 0;
+    background: url('../img/contenedor-meciones.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 216px;
+}
+
+.me-mentions-list {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 142px;
+    padding: 10px 0 0;
+}
+
+.me-mention-item {
+    display: flex;
+    align-items: center;
+    padding: 9px;
+    height: 30px;
+    width: 100%;
+    gap: 5px;
+    background: rgba(0, 132, 228, 0.76);
+    border-radius: 4px;
+    flex-direction: row;
+}
+
+.me-mention-item span {
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+}
