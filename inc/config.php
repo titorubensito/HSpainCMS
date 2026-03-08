@@ -1,5 +1,5 @@
 <?php
-
+    // config
     $config = [
         "site" => [
             "name"     => "HSpain",
