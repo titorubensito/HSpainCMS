@@ -2,6 +2,16 @@
 
     require_once __DIR__ . '/layout/header.php';
     echo userSession(true);
+    // --- En me.php ---
+    $userJsonFile = JSON_PATH . "users/me-{$_SESSION['id']}.json";
+
+    if (!file_exists($userJsonFile)) {
+        // Si no existe, lo generamos ahora mismo
+        $me = generateUserJson($_SESSION['id']);
+    } else {
+        // Si existe, lo leemos normalmente
+        $me = json_decode(file_get_contents($userJsonFile), true);
+    }
 
 ?>
 
@@ -171,8 +181,9 @@
                             ?>
                             <div class="me-friend-online-item" <?= $style ?>>
                                 <div class="me-friend-avatar-box">
-                                    <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1">
+                                    <!-- <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1"> -->
                                     <img width="10" height="10" src="<?= $config['cdn']; ?>/img/<?= $indicator ?>" class="me-online-indicator">
+                                    <div class="avatar-head" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml');"></div>
                                 </div>
                                 <div class="me-friend-label">
                                     <span class="name"><?= htmlspecialchars($friend['username']); ?></span>
@@ -280,7 +291,8 @@
                                 }
                                 ?>
                                 <div class="me-friend-box <?= $classOffline ?>" title="<?= $title ?>">
-                                    <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1">
+                                    <!-- <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1"> -->
+                                    <div class="avatar-friends" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml');"></div>
                                 </div>
                                 <?php
                             }
