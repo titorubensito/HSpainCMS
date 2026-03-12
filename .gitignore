@@ -6,14 +6,5 @@ composer.lock
 .DS_Store
 Thumbs.db
 
-# Logs de error
-*.log
-
-# Carpetas del proyecto a ignorar
-/nitro/
-/gamedataold/
-/client/
-/controlremoto/
-
 # Archivos de configuración web
 web.config

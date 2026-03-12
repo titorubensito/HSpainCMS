@@ -113,6 +113,35 @@
         saveCronJson("referrals_ranking.json", $referrals);
     } catch (Exception $e) { echo "Error en Ranking Referidos: " . $e->getMessage() . "<br>"; }
 
+    // EVENTOS PROGRAMADOS
+    try {
+        $sql = "SELECT 
+                    e.id, 
+                    e.title, 
+                    e.room_id, 
+                    e.date_start, 
+                    e.date_end, 
+                    e.reward, 
+                    u.username, 
+                    u.look 
+                FROM cms_events e
+                INNER JOIN users u ON e.user_id = u.id
+                ORDER BY e.date_start DESC 
+                LIMIT 10";
+                
+        $stmt = $conn->query($sql);
+        $events = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($events as &$event) {
+            $event['reward'] = json_decode($event['reward'], true);
+        }
+
+        saveCronJson("last_events.json", $events);
+        
+    } catch (Exception $e) { 
+        echo "Error en Cron de Eventos: " . $e->getMessage() . "<br>"; 
+    }
+
     // RANKING DE OTRAS MONEDAS
     // Tipos comunes: 0 = Duckets, 5 = Diamantes, 101..105 = Estacionales/Puntos
     try {

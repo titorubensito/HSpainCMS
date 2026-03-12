@@ -117,43 +117,42 @@
                     </div>
                 </div>
             </div> -->
-<?php
-$news_data = get_json_data($json['news']);
-$latest_news = $news_data[0] ?? null;
+            <?php
+                $news_data = get_json_data($json['news']);
+                $latest_news = $news_data[0] ?? null;
+            ?>
 
-?>
-
-<div class="news">
-    <?php if ($latest_news): ?>
-        <div class="news-item" style="background-image: url('<?= htmlspecialchars($latest_news['image'] ?: 'https://placehold.co/600x252?text=' . $config['site']['name']); ?>');">
-            <span class="title mb-020"><?= htmlspecialchars($latest_news['title']); ?></span>
-            <span class="desc font-sans">
-                <?= htmlspecialchars($latest_news['short_story']); ?>
-            </span>
-            <div class="info flex bg-black-50" style="justify-self: flex-end; align-items: center; width: 100%;">
-                <span class="autor font-sans">- <?= htmlspecialchars($latest_news['author']); ?></span>
-                <a href="<?= $config['site']['url']; ?>/news/<?= htmlspecialchars($latest_news['slug']); ?>" 
-                   class="read-more font-sans" 
-                   style="margin-left:auto; text-decoration: underline; color: #fff;">
-                    Leer más
-                </a>
+            <div class="news">
+                <?php if ($latest_news): ?>
+                    <div class="news-item" style="background-image: url('<?= htmlspecialchars($latest_news['image'] ?: 'https://placehold.co/600x252?text=' . $config['site']['name']); ?>');">
+                        <span class="title mb-020"><?= htmlspecialchars($latest_news['title']); ?></span>
+                        <span class="desc font-sans">
+                            <?= htmlspecialchars($latest_news['short_story']); ?>
+                        </span>
+                        <div class="info flex bg-black-50" style="justify-self: flex-end; align-items: center; width: 100%;">
+                            <span class="autor font-sans">- <?= htmlspecialchars($latest_news['author']); ?></span>
+                            <a href="<?= $config['site']['url']; ?>/noticias/<?= htmlspecialchars($latest_news['slug']); ?>" 
+                            class="read-more font-sans" 
+                            style="margin-left:auto; text-decoration: underline; color: #fff;">
+                                Leer más
+                            </a>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <div class="news-item" style="background-image: url('<?= $config['cdn']; ?>/img/header-noticias.png');">
+                        <span class="title mb-020">¡Bienvenidos a <?= $config['site']['name']; ?>!</span>
+                        <span class="desc font-sans">Estamos preparando grandes novedades y eventos para ti. ¡Mantente atento a esta sección!</span>
+                        <div class="info flex bg-black-50" style="justify-self: flex-end; align-items: center; width: 100%;">
+                            <span class="autor font-sans">- <?= $config['site']['name']; ?></span>
+                            <a 
+                            class="read-more font-sans" 
+                            style="margin-left:auto; opacity: 0.6; font-size: 0.8rem;text-decoration:none;">
+                                Próximamente
+                            </a>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
-        </div>
-    <?php else: ?>
-        <div class="news-item" style="background-image: url('<?= $config['cdn']; ?>/img/header-noticias.png');">
-            <span class="title mb-020">¡Bienvenidos a <?= $config['site']['name']; ?>!</span>
-            <span class="desc font-sans">Estamos preparando grandes novedades y eventos para ti. ¡Mantente atento a esta sección!</span>
-            <div class="info flex bg-black-50" style="justify-self: flex-end; align-items: center; width: 100%;">
-                <span class="autor font-sans">- <?= $config['site']['name']; ?></span>
-                <a 
-                   class="read-more font-sans" 
-                style="margin-left:auto; opacity: 0.6; font-size: 0.8rem;text-decoration:none;">
-                    Próximamente
-                </a>
-            </div>
-        </div>
-    <?php endif; ?>
-</div>
 
         </div>
     </div>

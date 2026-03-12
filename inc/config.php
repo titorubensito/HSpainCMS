@@ -1,9 +1,11 @@
 <?php
-
+    // config
     $config = [
         "site" => [
             "name"     => "HSpain",
-            "url"      => "https://hspain.es",
+            "url"      => "http://localhost",
+            "swf"      => "https://swf.hlat.me",
+            "avatar"   => "https://imager.hlat.me",
             "version"  => "1.0.3",
             "desc"     => "¡Créditos gratis, VIP y muchos eventos divertidos!",
             "logo"     => "https://i.imgur.com/rTH0tcO.png"
@@ -12,7 +14,7 @@
             "reset-password" => true,
             "login" => false,
             "login_staff" => true,
-            "register" => false,
+            "register" => true,
             "logout" => true
         ],
         "user_defaults" => [
@@ -27,17 +29,15 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => "localhost",
-            "user"    => "root",
-            "pass"    => "hspain2026",
-            "name"    => "holodb",
-            "charset" => "utf8mb4"
+            "host"    => null,
+            "user"    => null,
+            "pass"    => null,
+            "name"    => null,
+            "charset" => null
         ],
         "google" => [
             "captcha" => [
                 "theme" => "light",
-                // "public" => "6LfsVxUsAAAAAFk55huBFaWODUejAM5xzc-oG_1W",
-                // "secret" => "6LfsVxUsAAAAAJxJhDBCsjYwDht46HQ3nIoM9hOc"
                 "public" => null,
                 "secret" => null,
             ],
@@ -51,6 +51,13 @@
     ];
     $config['cdn'] = $config['site']['url'] . '/assets';
     $config['api'] = $config['site']['url'] . '/api';
+    $config['client'] = [
+        "hof_furni" => $config['site']['swf'] . '/dcr/hof_furni/icons', // dcr/hof_furni/icons/CF_50_goldbar_icon.png
+        "badges"    => $config['site']['swf'] . '/c_images/album1584',
+        "diamonds"  => $config['site']['swf'] . '/images/wallet/5.png',
+        "credits"   => $config['site']['swf'] . '/images/wallet/-1.png',
+        "duckets"   => $config['site']['swf'] . '/images/wallet/0.png',
+    ];
 
     if (!date_default_timezone_set($config['timezone'])) {
         date_default_timezone_set('UTC');
