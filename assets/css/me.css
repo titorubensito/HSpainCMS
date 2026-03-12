@@ -747,3 +747,286 @@ body {
     color: rgb(255, 255, 255);
     font-weight: bold;
 }
+
+/* ============================================
+   STAFF PAGE — TEAM BUTTONS
+   ============================================ */
+.staff-team-buttons-row {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    gap: 5px;
+}
+
+.staff-team-btn {
+    width: 570px;
+    height: 55px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.staff-team-btn.primary {
+    background: url('../img/boton-equipo-principal.png');
+}
+
+.staff-team-btn.secondary {
+    background: url('../img/boton-equipo-secundario.png') no-repeat;
+}
+
+.staff-team-btn-text {
+    display: flex;
+    flex-direction: column;
+    color: rgb(255, 255, 255);
+}
+
+.staff-team-btn-title {
+    font-family: 'Segoe UI Bold';
+    font-size: 20px;
+    font-weight: normal;
+}
+
+/* ============================================
+   STAFF PAGE — COLUMNS LAYOUT
+   ============================================ */
+.staff-columns {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+}
+
+.staff-left-col {
+    width: 736px;
+    max-width: 736px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.staff-right-col {
+    width: 399px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ============================================
+   STAFF PAGE — CATEGORY HEADER
+   ============================================ */
+.staff-category-header {
+    background: url('../img/banner-titulo-categorias.png');
+    width: 100%;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 10px;
+}
+
+.staff-category-title {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+    font-size: 18px;
+}
+
+/* ============================================
+   STAFF PAGE — CARDS GRID
+   ============================================ */
+.staff-cards-grid {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.staff-card {
+    background: url('../img/contenedor-info-STAFF.png');
+    width: 361px;
+    height: 161px;
+    padding: 15px;
+}
+
+.staff-card-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 20px;
+}
+
+.staff-card-avatar {
+    background: url('../img/banner-STAFF.png') center no-repeat;
+    width: 104px;
+    height: 136px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.staff-card-avatar img {
+    margin-top: 0;
+    margin-bottom: 14px;
+    z-index: 1;
+}
+
+.staff-card-info {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.staff-card-flag {
+    display: flex;
+    align-self: flex-end;
+    position: absolute;
+}
+
+.staff-card-role-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: -5px;
+}
+
+.staff-card-role-name {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+    font-size: 20px;
+}
+
+.staff-card-user-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.staff-card-username {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Regular';
+    font-size: 16px;
+}
+
+.staff-card-position-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: url('../img/contenedor-administrador-hotel.png');
+    width: 200px;
+    height: 25px;
+    padding: 6px;
+}
+
+.staff-card-position-text {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+    font-size: 15px;
+}
+
+.staff-card-badges-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 50px;
+    flex-direction: row;
+    width: 201px;
+}
+
+.staff-card-badge-box {
+    background: url('../img/box-light.png');
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   STAFF PAGE — RIGHT COLUMN: NEWS BOX
+   ============================================ */
+.staff-news-box {
+    width: 400px;
+    padding: 15px;
+    background: url('../img/contenedor-base-noticias.png'), transparent;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 200px;
+}
+
+/* ============================================
+   STAFF PAGE — RIGHT COLUMN: CHALLENGES
+   ============================================ */
+.staff-challenges-wrap {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.staff-challenge-banner {
+    background: url('../img/banners-retos-largo.png');
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 405px;
+    height: 75px;
+}
+
+.staff-challenge-text {
+    display: flex;
+    flex-direction: column;
+    color: rgb(255, 255, 255);
+}
+
+.staff-challenge-title {
+    font-weight: bold;
+}
+
+.staff-challenge-subtitle {
+    font-size: 13px;
+    font-family: 'Segoe UI Italic';
+}
+
+/* ============================================
+   STAFF PAGE — RIGHT COLUMN: VACANCIES
+   ============================================ */
+.staff-vacancies-container {
+    height: 366px;
+    padding: 15px;
+    background: url('../img/contenedor-vacantes.png');
+    width: 406px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.staff-vacancies-title {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+    font-size: 21px;
+}
+
+.staff-vacancies-desc {
+    color: rgb(255, 255, 255);
+    text-align: justify;
+}
+
+.staff-vacancy-btn {
+    background: url('../img/boton-vacantes.png');
+    height: 35px;
+    width: 370px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 5px;
+}
+
+.staff-vacancy-btn span {
+    color: rgb(255, 255, 255);
+    font-family: 'Segoe UI Bold';
+}
