@@ -8,6 +8,7 @@ RewriteRule ^user/register$ register.php [L]
 RewriteRule ^me$ me.php [L]
 
 RewriteRule ^user/logout$ forms/auth/logout.php [L]
+RewriteRule ^equipo$ team.php [L]
 
 RewriteRule ^user/reset/([a-zA-Z0-9_-]+)$ reset-password.php?token=$1 [L,QSA]
 

@@ -142,6 +142,72 @@
         echo "Error en Cron de Eventos: " . $e->getMessage() . "<br>"; 
     }
 
+    // --- SECCIÓN STAFF (Guardado en la carpeta 'rank') ---
+    try {
+        echo "<h3>Generando JSON de Staff y Roles...</h3>";
+
+        // 1. Obtenemos los rangos que tienen nivel > 1
+        $sqlRoles = "SELECT id, rank_name, badge FROM permissions WHERE level > 1 ORDER BY level DESC";
+        $roles = $conn->query($sqlRoles)->fetchAll(PDO::FETCH_ASSOC);
+
+        $staffData = [];
+
+        foreach ($roles as $role) {
+            $rankId = $role['id'];
+            
+            // 2. Buscamos TODOS los usuarios que pertenecen a este ID de rango
+            $stmtStaff = $conn->prepare("
+                SELECT id, username, look, motto, online, last_login, task 
+                FROM users 
+                WHERE rank = ? 
+                ORDER BY online DESC, id ASC
+            ");
+            $stmtStaff->execute([$rankId]);
+            $usersInRank = $stmtStaff->fetchAll(PDO::FETCH_ASSOC);
+
+            // Debug: Esto te ayudará a ver qué está pasando en la consola del cron
+            echo "Rango: <b>{$role['rank_name']}</b> (ID: $rankId) - Usuarios encontrados: " . count($usersInRank) . "<br>";
+
+            if (empty($usersInRank)) continue;
+
+            $members = [];
+            foreach ($usersInRank as $user) {
+                // 3. Obtenemos sus 4 placas equipadas
+                $stmtBadges = $conn->prepare("
+                    SELECT badge_code 
+                    FROM users_badges 
+                    WHERE user_id = ? AND slot_id > 0 
+                    ORDER BY slot_id ASC 
+                    LIMIT 4
+                ");
+                $stmtBadges->execute([$user['id']]);
+                $badges = $stmtBadges->fetchAll(PDO::FETCH_COLUMN);
+
+                $members[] = [
+                    'username'    => $user['username'],
+                    'look'        => $user['look'],
+                    'motto'       => $user['motto'],
+                    'online'      => $user['online'],
+                    'task'        => $user['task'],
+                    'last_online' => $user['last_login'],
+                    'badges'      => $badges
+                ];
+            }
+
+            $staffData[] = [
+                'rank_name' => $role['rank_name'],
+                'badge'     => $role['badge'],
+                'members'   => $members
+            ];
+        }
+
+        // Guardamos en la subcarpeta 'rank'
+        saveCronJson("staff.json", $staffData, 'rank');
+
+    } catch (Exception $e) {
+        echo "<span class='red'>[ERROR]</span> Error generando Staff: " . $e->getMessage() . "<br>";
+    }
+
     // RANKING DE OTRAS MONEDAS
     // Tipos comunes: 0 = Duckets, 5 = Diamantes, 101..105 = Estacionales/Puntos
     try {
