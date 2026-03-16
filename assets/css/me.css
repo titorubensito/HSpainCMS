@@ -48,7 +48,7 @@ body {
     align-items: center;
     flex-direction: column;
     padding: 0;
-    background: url('../img/bg-mantenimiento.png'), rgb(131, 216, 255);
+    background: url('../img/image_header.png'), rgb(131, 216, 255);
 }
 
 .me-nav {
