@@ -90,7 +90,8 @@ body {
     width: 477px;
     display: flex;
     justify-content: center;
-    justify-self: center;
+    margin-left: auto;
+    margin-right: auto;
     align-content: center;
     flex-wrap: wrap;
     gap: 20px;
@@ -111,12 +112,14 @@ body {
    ============================================ */
 .me-welcome-bar {
     width: 1150px;
+    max-width: calc(100% - 24px);
     background: #ECECEC;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 9px;
-    justify-self: center;
+    margin-left: auto;
+    margin-right: auto;
     border-radius: 5px;
     gap: 10px;
     box-shadow: 2px 2px 8px rgb(0, 0, 0);
@@ -248,7 +251,7 @@ body {
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: start;
+    align-items: flex-start;
     flex-direction: column;
     gap: 5px;
 }
@@ -389,7 +392,7 @@ body {
    COMMON SECTION HEADER
    ============================================ */
 .me-section-header {
-    align-self: start;
+    align-self: flex-start;
     width: 100%;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
@@ -410,7 +413,7 @@ body {
     border-radius: 8px;
     display: flex;
     align-items: center;
-    justify-content: start;
+    justify-content: flex-start;
     width: 100%;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
@@ -612,7 +615,7 @@ a.me-news-read-more {
     background: #006DA3;
     border-radius: 5px;
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     border: 1px solid #00ADF5;
 }
