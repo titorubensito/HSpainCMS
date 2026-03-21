@@ -31,10 +31,10 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => "51.38.221.167",
-            "user"    => "root",
-            "pass"    => 'XhJF-$Cz[74KTchm',
-            "name"    => "hspain",
+            "host"    => null,
+            "user"    => null,
+            "pass"    => null,
+            "name"    => null,
             "charset" => "utf8mb4"
         ],
         "social" => [
