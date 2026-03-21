@@ -42,6 +42,37 @@
         }
     }
 
+    function generateUserJson($userId) {
+        global $conn, $config;
+
+        $u = user($userId);
+        if (!$u) return false;
+
+        $userData = [
+            'info' => [
+                'username' => $u['username'],
+                'look'     => $u['look'],
+                'motto'    => $u['motto']
+            ],
+            'balance' => [
+                'credits'  => balance($userId, 'credits'),
+                'duckets'  => balance($userId, 'duckets'),
+                'diamonds' => balance($userId, 'diamonds')
+            ],
+            'friends' => $conn->query("SELECT u.username, u.look, u.online FROM messenger_friendships f JOIN users u ON f.user_two_id = u.id WHERE f.user_one_id = $userId ORDER BY u.online DESC LIMIT 15")->fetchAll(PDO::FETCH_ASSOC),
+            'badges' => $conn->query("SELECT badge_code, slot_id FROM users_badges WHERE user_id = $userId ORDER BY slot_id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC),
+            'last_update' => time()
+        ];
+
+        $userJsonPath = JSON_PATH . 'users/';
+        if (!is_dir($userJsonPath)) mkdir($userJsonPath, 0777, true);
+        
+        $filePath = $userJsonPath . "me-{$userId}.json";
+        file_put_contents($filePath, json_encode($userData, JSON_UNESCAPED_UNICODE));
+
+        return $userData;
+    }
+
     function userSession($required = true) {
         global $config;
 
@@ -79,7 +110,7 @@
         $intervalos = [
             31536000 => 'año',
             2592000  => 'mes',
-            604800   => 'semana',
+            604800   => 'se',
             86400    => 'día',
             3600     => 'hora',
             60       => 'minuto',
@@ -92,6 +123,24 @@
             if ($cantidad >= 1) {
                 $plural = ($cantidad > 1) ? ($nombre === 'mes' ? 'es' : 's') : '';
                 return 'Hace ' . $cantidad . ' ' . $nombre . $plural;
+            }
+        }
+    }
+
+    function getRelativeTime($ts) {
+        if ($ts <= 0) return "Nunca";
+        $diff = time() - $ts;
+        if ($diff < 1) return 'ahora mismo';
+        $intervals = [
+            31536000 => 'año', 2592000 => 'mes', 604800 => 'sem',
+            86400 => 'día', 3600 => 'h', 60 => 'min', 1 => 'seg'
+        ];
+        foreach ($intervals as $sec => $str) {
+            $d = $diff / $sec;
+            if ($d >= 1) {
+                $r = round($d);
+                $unit = ($r > 1) ? ($str == 'mes' ? 'meses' : $str . 's') : $str;
+                return 'hace ' . $r . ' ' . $unit;
             }
         }
     }
@@ -135,5 +184,43 @@
             error_log("Error en cms_log: " . $e->getMessage());
         }
     }
+
+    function checkFastLimit($maxRequests = 10, $blockSeconds = 60) {
+    $ip = $_SERVER['REMOTE_ADDR'];
+    $hash = md5($ip);
+    $file = sys_get_temp_dir() . '/rate_' . $hash; // Archivo en /tmp (muy rápido)
+
+    $now = time();
+
+    if (file_exists($file)) {
+        $data = json_decode(file_get_contents($file), true);
+
+        // Si ya está bloqueado, ni siquiera procesamos el resto
+        if (isset($data['blocked_until']) && $now < $data['blocked_until']) {
+            header('HTTP/1.1 429 Too Many Requests');
+            die("IP Bloqueada por seguridad. Inténtalo en un rato.");
+        }
+
+        // Si es el mismo segundo, sumamos
+        if ($data['last_time'] == $now) {
+            $data['count']++;
+        } else {
+            $data['count'] = 1;
+            $data['last_time'] = $now;
+        }
+
+        // Si se pasa de 10 peticiones/seg, creamos bloqueo de archivo
+        if ($data['count'] > $maxRequests) {
+            $data['blocked_until'] = $now + $blockSeconds;
+            file_put_contents($file, json_encode($data));
+            header('HTTP/1.1 429 Too Many Requests');
+            die("Flood detectado. Tu IP ha sido restringida.");
+        }
+    } else {
+        $data = ['last_time' => $now, 'count' => 1];
+    }
+
+    file_put_contents($file, json_encode($data));
+}
 
 ?>

@@ -18,4 +18,10 @@
 
     require_once 'functions.php';
 
+    require_once 'maintenance.php';
+
+    checkFastLimit($config['site']['rate_limit'][0], $config['site']['rate_limit'][1]); // peticiones, segundos
+
+    
+
 ?>

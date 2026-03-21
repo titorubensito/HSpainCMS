@@ -17,6 +17,13 @@ RewriteRule ^noticias/([a-zA-Z0-9_-]+)$ news_view.php?slug=$1 [L,QSA]
 RewriteRule ^client/room/(.+)$ client.php?room=$1 [L,QSA]
 RewriteRule ^client/friend/(.+)$ client.php?friend=$1 [L,QSA]
 RewriteRule ^client$ client.php [L]
+RewriteRule ^mantenimiento$ mantenimiento.php [L]
+
+RewriteRule ^assets/js/devtools.js$ assets/js/devtools.php [L]
+
+
+ErrorDocument 404 /errorpage.php
+ErrorDocument 500 /errorpage.php
 
 
 RewriteCond %{REQUEST_FILENAME} !-f

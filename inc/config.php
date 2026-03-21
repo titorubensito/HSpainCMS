@@ -1,21 +1,23 @@
 <?php
-    // config
+
     $config = [
         "site" => [
-            "name"     => "HSpain",
-            "url"      => "http://localhost",
-            "swf"      => "https://swf.hlat.me",
-            "avatar"   => "https://imager.hlat.me",
-            "version"  => "1.0.3",
-            "desc"     => "¡Créditos gratis, VIP y muchos eventos divertidos!",
-            "logo"     => "https://i.imgur.com/rTH0tcO.png"
+            "name"          => "HSpain",
+            "url"           => "http://192.168.1.202",
+            "swf"           => "https://swf.hlat.me",
+            "avatar"        => "https://imager.hlat.me",
+            "version"       => "1.0.3",
+            "desc"          => "¡Créditos gratis, VIP y muchos eventos divertidos!",
+            "logo"          => "https://i.imgur.com/bSgrFNA.png",
+            "rate_limit"    => [5, 5]
         ],
         "modules" => [
             "reset-password" => true,
             "login" => false,
             "login_staff" => true,
             "register" => true,
-            "logout" => true
+            "logout" => true,
+            "maintenance" => true
         ],
         "user_defaults" => [
             "real_name" => "HSpainCMS",
@@ -29,15 +31,20 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => null,
-            "user"    => null,
-            "pass"    => null,
-            "name"    => null,
-            "charset" => null
+            "host"    => "51.38.221.167",
+            "user"    => "root",
+            "pass"    => 'XhJF-$Cz[74KTchm',
+            "name"    => "hspain",
+            "charset" => "utf8mb4"
+        ],
+        "social" => [
+            "discord" => "https://discord.gg/hspain-2025-mantenimiento-750177162442834009"
         ],
         "google" => [
             "captcha" => [
                 "theme" => "light",
+                // "public" => "6LfsVxUsAAAAAFk55huBFaWODUejAM5xzc-oG_1W",
+                // "secret" => "6LfsVxUsAAAAAJxJhDBCsjYwDht46HQ3nIoM9hOc"
                 "public" => null,
                 "secret" => null,
             ],
