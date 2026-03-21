@@ -12,7 +12,7 @@
         // Si existe, lo leemos normalmente
         $me = json_decode(file_get_contents($userJsonFile), true);
     }
-
+    // print_r($me);
 ?>
 
     <div class="me-content">
@@ -52,7 +52,7 @@
                 ?>
                         <div class="me-banner-reto" onclick="window.location.href = '<?= $config['site']['url']; ?>/client?room=<?= $evento['room_id']; ?>';">
                             <div>
-                                <img width="56" height="53" src="<?= $icon; ?>" alt="Reward Icon" style="object-fit: contain;">
+                                <img style="max-width: 56px;max-height: 53px;" src="<?= $icon; ?>" alt="Reward Icon" style="object-fit: contain;">
                             </div>
                             <div class="me-banner-reto-text">
                                 <span class="title"><?= htmlspecialchars($evento['title']); ?></span>
@@ -84,7 +84,10 @@
                                 <img class="img-fluid" width="20" height="20" src="<?= $config['cdn']; ?>/img/reloj.png">
                                 <span class="me-connection-label"><span class="normal">Conexión</span>:</span>
                             </div>
-                            <span class="me-connection-time"><?= haceTiempo(user($_SESSION['id'], 'last_login')); ?></span>
+                            <!-- <span class="me-connection-time"><?= haceTiempo(user($_SESSION['id'], 'last_online')); ?></span> -->
+                            <span class="me-connection-time">
+                                <?= (user($_SESSION['id'], 'online') == 1) ? 'Conectado ahora' : haceTiempo(user($_SESSION['id'], 'last_online')); ?>
+                            </span>
                         </div>
                         <a href="<?= $config['site']['url']; ?>/client" class="btn btn-primary me-btn-enter-user" type="button">
                             ¡Entrar ya!<img class="img-fluid" width="36" height="35" src="<?= $config['cdn']; ?>/img/entrar.png">&nbsp;
@@ -101,19 +104,19 @@
                             <img width="37" height="35" src="<?= $config['cdn']; ?>/img/credits.png">
                             <div class="me-balance-item-text">
                                 <span>Créditos</span>
-                                <span class="value"><?= balance($_SESSION['id'], 'credits'); ?></span>
+                                <span class="value"><?= $me['balance']['credits']; ?></span>
                             </div>
                         </div>
                         <div class="me-balance-item">
                             <img width="37" height="36" src="<?= $config['cdn']; ?>/img/diamantes.png">
                             <div class="me-balance-item-text">
                                 <span>Diamantes</span>
-                                <span class="value"><?= balance($_SESSION['id'], 'diamonds'); ?></span>
+                                <span class="value"><?= $me['balance']['diamonds']; ?></span>
                             </div>
                         </div>
                     </div>
                     <div class="me-user-actions">
-                        <button class="btn btn-primary me-btn-icon me-btn-exit" type="button"></button>
+                        <a href="<?= $config['site']['url']; ?>/user/logout" class="btn btn-primary me-btn-icon me-btn-exit" type="button"></a>
                         <button class="btn btn-primary me-btn-icon me-btn-help" type="button"></button>
                         <button class="btn btn-primary me-btn-icon me-btn-settings" type="button"></button>
                     </div>
@@ -130,37 +133,16 @@
                 </div>
                 <div>
                     <?php
-                    $userId = $_SESSION['id'];
-
-                    if (!function_exists('getRelativeTime')) {
-                        function getRelativeTime($ts) {
-                            if ($ts <= 0) return "Nunca";
-                            $diff = time() - $ts;
-                            if ($diff < 1) return 'ahora mismo';
-                            $intervals = [
-                                31536000 => 'año', 2592000 => 'mes', 604800 => 'semana',
-                                86400 => 'día', 3600 => 'h', 60 => 'min', 1 => 'seg'
-                            ];
-                            foreach ($intervals as $sec => $str) {
-                                $d = $diff / $sec;
-                                if ($d >= 1) {
-                                    $r = round($d);
-                                    $unit = ($r > 1) ? ($str == 'mes' ? 'meses' : $str . 's') : $str;
-                                    return 'hace ' . $r . ' ' . $unit;
-                                }
-                            }
-                        }
-                    }
 
                     $stmtOn = $conn->prepare("SELECT u.username, u.look, u.online, u.last_online FROM messenger_friendships f JOIN users u ON f.user_two_id = u.id WHERE f.user_one_id = ? AND u.online = '1' LIMIT 3");
-                    $stmtOn->execute([$userId]);
+                    $stmtOn->execute([$_SESSION['id']]);
                     $friendsOn = $stmtOn->fetchAll();
 
                     $limitOff = 3 - count($friendsOn);
                     $friendsOff = [];
                     if ($limitOff > 0) {
                         $stmtOff = $conn->prepare("SELECT u.username, u.look, u.online, u.last_online FROM messenger_friendships f JOIN users u ON f.user_two_id = u.id WHERE f.user_one_id = ? AND u.online = '0' ORDER BY u.last_online DESC LIMIT $limitOff");
-                        $stmtOff->execute([$userId]);
+                        $stmtOff->execute([$_SESSION['id']]);
                         $friendsOff = $stmtOff->fetchAll();
                     }
 
@@ -243,37 +225,17 @@
                 <div>
                     <div class="me-friends-grid">
                         <?php
-                        $userId = $_SESSION['id'];
-
-                        if (!function_exists('getRelativeTime')) {
-                            function getRelativeTime($ts) {
-                                if ($ts <= 0) return "Nunca";
-                                $diff = time() - $ts;
-                                if ($diff < 1) return 'ahora mismo';
-                                $intervals = [
-                                    31536000 => 'año', 2592000 => 'mes', 604800 => 'semana',
-                                    86400 => 'día', 3600 => 'hora', 60 => 'minuto', 1 => 'segundo'
-                                ];
-                                foreach ($intervals as $sec => $str) {
-                                    $d = $diff / $sec;
-                                    if ($d >= 1) {
-                                        $r = round($d);
-                                        $unit = ($r > 1) ? ($str == 'mes' ? 'meses' : $str . 's') : $str;
-                                        return 'hace ' . $r . ' ' . $unit;
-                                    }
-                                }
-                            }
-                        }
+                        
 
                         $stmtOn = $conn->prepare("SELECT u.username, u.look, u.online, u.last_online FROM messenger_friendships f JOIN users u ON f.user_two_id = u.id WHERE f.user_one_id = ? AND u.online = '1' LIMIT 12");
-                        $stmtOn->execute([$userId]);
+                        $stmtOn->execute([$_SESSION['id']]);
                         $friendsOn = $stmtOn->fetchAll();
 
                         $limitOff = 12 - count($friendsOn);
                         $friendsOff = [];
                         if ($limitOff > 0) {
                             $stmtOff = $conn->prepare("SELECT u.username, u.look, u.online, u.last_online FROM messenger_friendships f JOIN users u ON f.user_two_id = u.id WHERE f.user_one_id = ? AND u.online = '0' ORDER BY u.last_online DESC LIMIT $limitOff");
-                            $stmtOff->execute([$userId]);
+                            $stmtOff->execute([$_SESSION['id']]);
                             $friendsOff = $stmtOff->fetchAll();
                         }
 
@@ -319,7 +281,7 @@
                 <div>
                     <div class="me-achievements-grid">
                         <?php
-                        $userId = $_SESSION['id'];
+                        
 
                         $stmtMissions = $conn->prepare("
                             SELECT 
@@ -335,7 +297,7 @@
                             ORDER BY m.id ASC 
                             LIMIT 6
                         ");
-                        $stmtMissions->execute([$userId]);
+                        $stmtMissions->execute([$_SESSION['id']]);
                         $missions = $stmtMissions->fetchAll();
 
                         if (!empty($missions)) {
@@ -385,51 +347,47 @@
                 <div>
                     <div class="me-badges-grid">
                         <?php
-                        $userId = $_SESSION['id'];
+// 1. Extraemos las placas del JSON y las ordenamos: Slot > 0 primero
+$allBadges = $me['badges'] ?? [];
 
-                        $stmtEquipped = $conn->prepare("SELECT badge_code, slot_id FROM users_badges WHERE user_id = ? AND slot_id > 0 ORDER BY slot_id ASC LIMIT 12");
-                        $stmtEquipped->execute([$userId]);
-                        $equipped = $stmtEquipped->fetchAll();
+usort($allBadges, function($a, $b) {
+    return $b['slot_id'] <=> $a['slot_id'];
+});
 
-                        $limitInv = 12 - count($equipped);
-                        $inventory = [];
-                        if ($limitInv > 0) {
-                            $stmtInv = $conn->prepare("SELECT badge_code, slot_id FROM users_badges WHERE user_id = ? AND slot_id = 0 LIMIT $limitInv");
-                            $stmtInv->execute([$userId]);
-                            $inventory = $stmtInv->fetchAll();
-                        }
+$totalDisplayed = 0;
 
-                        $allBadges = array_merge($equipped, $inventory);
-                        $totalDisplayed = 0;
+// 2. Imprimir las placas (Máximo 12 para no romper el diseño)
+if (!empty($allBadges)) {
+    foreach ($allBadges as $badge) {
+        if ($totalDisplayed >= 12) break; // Límite de la cuadrícula
+        
+        $totalDisplayed++;
+        
+        if ($badge['slot_id'] > 0) {
+            $style = "";
+            $title = "Placa equipada";
+        } else {
+            $style = 'style="opacity: 0.5; filter: grayscale(0.8);"';
+            $title = "En el inventario (No puesta)";
+        }
+        ?>
+        <div class="me-badge-box filled" title="<?= $title ?>: <?= htmlspecialchars($badge['badge_code']) ?>">
+            <img <?= $style ?> src="<?= $config['client']['badges']; ?>/<?= htmlspecialchars($badge['badge_code']); ?>.gif">
+        </div>
+        <?php
+    }
+}
 
-                        if (!empty($allBadges)) {
-                            foreach ($allBadges as $badge) {
-                                $totalDisplayed++;
-                                
-                                if ($badge['slot_id'] > 0) {
-                                    $style = "";
-                                    $title = "Placa equipada";
-                                } else {
-                                    $style = 'style="opacity: 0.5; filter: grayscale(0.8);"';
-                                    $title = "En el inventario (No puesta)";
-                                }
-                                ?>
-                                <div class="me-badge-box filled" title="<?= $title ?>: <?= htmlspecialchars($badge['badge_code']) ?>">
-                                    <img <?= $style ?> src="<?= $config['client']['badges']; ?>/<?= htmlspecialchars($badge['badge_code']); ?>.gif">
-                                </div>
-                                <?php
-                            }
-                        }
-
-                        if ($totalDisplayed < 12) {
-                            $remaining = 12 - $totalDisplayed;
-                            for ($i = 0; $i < $remaining; $i++) {
-                                ?>
-                                <div class="me-badge-box empty"></div>
-                                <?php
-                            }
-                        }
-                        ?>
+// 3. Rellenar huecos vacíos hasta llegar a 12
+if ($totalDisplayed < 12) {
+    $remaining = 12 - $totalDisplayed;
+    for ($i = 0; $i < $remaining; $i++) {
+        ?>
+        <div class="me-badge-box empty"></div>
+        <?php
+    }
+}
+?>
                     </div>
                 </div>
             </div>
@@ -454,5 +412,5 @@
     </div>
 
     <script src="<?= $config['cdn']; ?>/bootstrap/js/bootstrap.min.js"></script>
-</body>
-</html>
+
+    <?php require_once 'layout/footer.php'; ?>
