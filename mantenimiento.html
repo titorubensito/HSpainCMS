@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En mantenimiento</title>
+    <link rel="stylesheet" href="./assets/css/mantenimiento.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="logo">
+        <img src="./assets/img/Logo-base-HSP.png" alt="Logo de HSpain">
+    </div>
+    <div class="box-mantenimiento">
+        <div class="mantenimiento-info">
+            <h1>¡Saludos tripulante!</h1>
+            <p>Lo sentimos, por el momento <b>HSpain</b> se encuentra en mantenimiento.
+            Trabajamos diariamente creando e innovando para ofrecer lo mejor a todos
+            nuestros usuarios... <b>¡Pronto estaremos de vuelta, nos vemos!</b>
+            </p>
+
+            <p>Puedes unirte a nuestro servidor oficial</p>
+            <div class="discord">
+                <a href="https://discord.gg/hspain-2025-mantenimiento-750177162442834009" target="_blank" rel="noopener noreferrer">
+                    Unirme al servidor de Discord <img src="./assets/img/discord.png" alt="Discord">
+                </a>
+            </div>
+        </div>
+        <div class="mantenimiento-form">
+            <div class="box-sesion">
+                <h2>Nombre de usuario</h2>
+                <p>Autentico e irremplazable.</p>
+                <input type="text" placeholder="Escribe tu nombre de usuario...">
+                <h2>Contraseña</h2>
+                <p>Nunca debes olvidarla.</p>
+                <input type="password" placeholder="Introduce tu contraseña">
+                <p>Recordarme la próxima vez</p>
+                <button>Iniciar sesión</button>
+            </div>
+        </div>
+    </div>
+    <div class="barco"></div>
+    <div class="lancha"></div>
+    <div class="isla"></div>
+
+    <script>
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            if (e.ctrlKey && e.key === 'i') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Deteccion de DevTools solo en desktop
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        if (!isMobileDevice()) {
+            let devtools = { open: false };
+            const threshold = 300;
+
+            setInterval(() => {
+                if (window.outerWidth - window.innerWidth > threshold ||
+                    window.outerHeight - window.innerHeight > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        console.clear();
+                        console.log('%c⚠️ AVISO', 'color: red; font-size: 20px; font-weight: bold;');
+                        console.log('%cNo deberias estar aqui', 'color: red; font-size: 14px;');
+                        document.body.innerHTML = '<h1 style="display: flex; justify-content: center; align-items: center; height: 100vh; color: red; font-family: Arial;">No esta permitido acceder a las herramientas de desarrollador</h1>';
+                    }
+                } else {
+                    devtools.open = false;
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>

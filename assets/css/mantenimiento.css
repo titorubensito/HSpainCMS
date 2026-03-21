@@ -89,10 +89,16 @@
         }
 
         .discord a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             text-decoration: none;
             color: white;
             font-size: 19px;
+        }
+
+        .discord a img {
+            vertical-align: middle;
         }
 
         .mantenimiento-form {
