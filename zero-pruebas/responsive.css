@@ -1,0 +1,51 @@
+@media screen and (max-width: 760px) {
+    nav {
+        visibility: hidden;
+        position: absolute;
+        width: 0px;
+        max-width: 1px;
+        min-width: 1px;
+        height: 0px;
+        overflow: hidden;
+    }
+
+    header {
+        margin-top: -20px;
+    }
+
+    nav ul.flex {
+
+    }
+
+    header .logo {
+        max-width: 100%;
+    }
+
+    .alert-msg {
+        width: 95%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+    }
+    
+    .alert-msg .text {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .alert-msg .join, .alert-msg .btn {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+
+    main {
+        margin-top: 110px;
+    }
+
+    .w-10,.w-20,.w-30,.w-40,.w-50,.w-60,.w-70,.w-80,.w-90,.w-100 { width: 100%; }
+}
