@@ -48,7 +48,7 @@ body {
     align-items: center;
     flex-direction: column;
     padding: 0;
-    background: url('../img/image_header.png'), rgb(131, 216, 255);
+    background: url('../img/bg-mantenimiento.png'), rgb(131, 216, 255);
 }
 
 .me-nav {
@@ -90,8 +90,7 @@ body {
     width: 477px;
     display: flex;
     justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
+    justify-self: center;
     align-content: center;
     flex-wrap: wrap;
     gap: 20px;
@@ -112,14 +111,12 @@ body {
    ============================================ */
 .me-welcome-bar {
     width: 1150px;
-    max-width: calc(100% - 24px);
     background: #ECECEC;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 9px;
-    margin-left: auto;
-    margin-right: auto;
+    justify-self: center;
     border-radius: 5px;
     gap: 10px;
     box-shadow: 2px 2px 8px rgb(0, 0, 0);
@@ -251,7 +248,7 @@ body {
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: start;
     flex-direction: column;
     gap: 5px;
 }
@@ -392,7 +389,7 @@ body {
    COMMON SECTION HEADER
    ============================================ */
 .me-section-header {
-    align-self: flex-start;
+    align-self: start;
     width: 100%;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
@@ -413,7 +410,7 @@ body {
     border-radius: 8px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: start;
     width: 100%;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
@@ -519,6 +516,7 @@ body {
     display: flex;
     border-radius: 8px;
     flex-flow: wrap;
+    background-size: cover !important;
 }
 
 .me-news-title-bar {
@@ -615,7 +613,7 @@ a.me-news-read-more {
     background: #006DA3;
     border-radius: 5px;
     display: flex;
-    align-items: flex-end;
+    align-items: end;
     justify-content: center;
     border: 1px solid #00ADF5;
 }

@@ -2,68 +2,14 @@
 
     require_once __DIR__ . '/layout/header.php';
     echo userSession(true);
-    // --- En me.php ---
-    $userJsonFile = JSON_PATH . "users/me-{$_SESSION['id']}.json";
 
-    if (!file_exists($userJsonFile)) {
-        // Si no existe, lo generamos ahora mismo
-        $me = generateUserJson($_SESSION['id']);
-    } else {
-        // Si existe, lo leemos normalmente
-        $me = json_decode(file_get_contents($userJsonFile), true);
-    }
-    // print_r($me);
 ?>
 
     <div class="me-content">
         <div class="me-content-inner">
 
-            <div class="me-banners-row">
-                <?php 
-                $eventos = get_json_data($json['events']); 
-                $top_eventos = array_slice($eventos, 0, 3);
+            <?php require_once 'layout/events-h.php'; ?>
 
-                if (empty($top_eventos)) { 
-                ?>
-                    <p>No hay eventos programados.</p>
-                <?php 
-                } else { 
-                    foreach ($top_eventos as $index => $evento) {
-                        $icon = $config['cdn'] . "/img/" . ($index + 1) . ".png"; 
-                        $reward_types = array_column($evento['reward'], 'type');
-                        if (in_array('badge', $reward_types)) {
-                            foreach ($evento['reward'] as $r) {
-                                if ($r['type'] === 'badge') {
-                                    $icon = $config['client']['badges'] . '/' . $r['value'] . ".gif";
-                                    break; 
-                                }
-                            }
-                        } else if (in_array('diamonds', $reward_types)) {
-                            $icon = $config['client']['diamonds'];
-                        } else if (in_array('furniture', $reward_types)) {
-                            foreach ($evento['reward'] as $r) {
-                                if ($r['type'] === 'furniture') {
-                                    $icon = $config['client']['hof_furni'] . '/' . $r['value'] . '_icon.png';
-                                    break;
-                                }
-                            }
-                        }
-                        $texto_final = ($index % 2 == 0) ? "¡No te lo pierdas!" : "¡Correee!";
-                ?>
-                        <div class="me-banner-reto" onclick="window.location.href = '<?= $config['site']['url']; ?>/client?room=<?= $evento['room_id']; ?>';">
-                            <div>
-                                <img style="max-width: 56px;max-height: 53px;" src="<?= $icon; ?>" alt="Reward Icon" style="object-fit: contain;">
-                            </div>
-                            <div class="me-banner-reto-text">
-                                <span class="title"><?= htmlspecialchars($evento['title']); ?></span>
-                                <span class="subtitle">Inicia: <?= date('H:i', strtotime($evento['date_start'])); ?> <?= $texto_final; ?></span>
-                            </div>
-                        </div>
-                <?php 
-                    }
-                } 
-                ?>
-            </div>
 
             <!-- USER DATA CONTAINER -->
             <div class="me-user-container">
@@ -104,14 +50,14 @@
                             <img width="37" height="35" src="<?= $config['cdn']; ?>/img/credits.png">
                             <div class="me-balance-item-text">
                                 <span>Créditos</span>
-                                <span class="value"><?= $me['balance']['credits']; ?></span>
+                                <span class="value"><?= balance($_SESSION['id'], 'credits'); ?></span>
                             </div>
                         </div>
                         <div class="me-balance-item">
                             <img width="37" height="36" src="<?= $config['cdn']; ?>/img/diamantes.png">
                             <div class="me-balance-item-text">
                                 <span>Diamantes</span>
-                                <span class="value"><?= $me['balance']['diamonds']; ?></span>
+                                <span class="value"><?= balance($_SESSION['id'], 'diamonds'); ?></span>
                             </div>
                         </div>
                     </div>
@@ -163,7 +109,6 @@
                             ?>
                             <div class="me-friend-online-item" <?= $style ?>>
                                 <div class="me-friend-avatar-box">
-                                    <!-- <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1"> -->
                                     <img width="10" height="10" src="<?= $config['cdn']; ?>/img/<?= $indicator ?>" class="me-online-indicator">
                                     <div class="avatar-head" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml');"></div>
                                 </div>
@@ -187,32 +132,7 @@
                 </div>
             </div>
 
-            <!-- NEWS -->
-            <?php
-                $news_data = get_json_data($json['news']);
-                $latest_news = $news_data[0] ?? null;
-            ?>
-            <div class="me-news-container">
-                <div class="me-news-promo" style="background-image: url('<?= htmlspecialchars($latest_news['image'] ?: 'https://placehold.co/600x252?text=' . $config['site']['name']); ?>');">
-                    <div class="me-news-title-bar">
-                        <span class="me-news-title-text"><?= htmlspecialchars($latest_news['title']); ?></span>
-                    </div>
-                    <div class="me-news-body">
-                        <div class="me-news-description">
-                            <span class="desc-title">voto x quitar esto</span>
-                            <span class="desc-text">
-                                <?= (mb_strlen($latest_news['short_story']) > 25) 
-                                    ? htmlspecialchars(mb_substr($latest_news['short_story'], 0, 25)) . '...' 
-                                    : htmlspecialchars($latest_news['short_story']); 
-                                ?>
-                            </span>
-                        </div>
-                        <a href="<?= $config['site']['url']; ?>/noticias/<?= htmlspecialchars($latest_news['slug']); ?>" class="me-news-read-more">
-                            <span>¡Ver más!</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <?php require_once 'layout/news.php'; ?>
 
             <!-- MY FRIENDS -->
             <div class="me-my-friends-container">
@@ -281,8 +201,6 @@
                 <div>
                     <div class="me-achievements-grid">
                         <?php
-                        
-
                         $stmtMissions = $conn->prepare("
                             SELECT 
                                 m.id, 
@@ -309,10 +227,17 @@
                                     $statusClass = "incomplete";
                                     $currentProgress = $mission['current'];
                                 }
+
+                                $placeholder = "data:image/webp;base64,UklGRq4CAABXRUJQVlA4WAoAAAAgAAAAIgAAIgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDhMvwAAAC8igAgA36CgbSM3qOvtCeFpvIK2baS5vY8/rgOloG0bSX23ATiox3/+4///ved6dp3pEVQZ1eECQFm2jDGKFCNBPKQxY4yE0ACBzgAQgiGwjSTJSaO11pB/sGfiRfR/JgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPK7klxdTPFNyrcPOrd02KO2pV7HsPaY+7DsaaIAvz0SAA=="; 
+                                
+                                $missionImage = !empty($mission['image']) ? $mission['image'] : $placeholder;
                                 ?>
                                 <div class="me-achievement-item <?= $statusClass ?>">
                                     <div>
-                                        <img width="35" height="35" src="<?= htmlspecialchars($mission['image']) ?>">
+                                        <img width="35" height="35" 
+                                            src="<?= htmlspecialchars($missionImage) ?>" 
+                                            onerror="this.onerror=null; this.src='<?= $placeholder ?>';"
+                                            alt="Mission Icon">
                                     </div>
                                     <div class="me-achievement-text">
                                         <span class="name"><?= htmlspecialchars($mission['name']); ?></span>
@@ -347,47 +272,40 @@
                 <div>
                     <div class="me-badges-grid">
                         <?php
-// 1. Extraemos las placas del JSON y las ordenamos: Slot > 0 primero
-$allBadges = $me['badges'] ?? [];
+                            $stmt = $conn->prepare("SELECT badge_code, slot_id FROM users_badges WHERE user_id = ? ORDER BY slot_id DESC LIMIT 12");
+                            $stmt->execute([$_SESSION['id']]);
+                            $allBadges = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-usort($allBadges, function($a, $b) {
-    return $b['slot_id'] <=> $a['slot_id'];
-});
+                            $totalDisplayed = 0;
 
-$totalDisplayed = 0;
+                            if (!empty($allBadges)) {
+                                foreach ($allBadges as $badge) {
+                                    $totalDisplayed++;
+                                    
+                                    if ($badge['slot_id'] > 0) {
+                                        $style = "";
+                                        $title = "Placa equipada";
+                                    } else {
+                                        $style = 'style="opacity: 0.5; filter: grayscale(0.8);"';
+                                        $title = "En el inventario (No puesta)";
+                                    }
+                                    ?>
+                                    <div class="me-badge-box filled" title="<?= $title ?>: <?= htmlspecialchars($badge['badge_code']) ?>">
+                                        <img <?= $style ?> src="<?= $config['client']['badges']; ?>/<?= htmlspecialchars($badge['badge_code']); ?>.gif" alt="Badge">
+                                    </div>
+                                    <?php
+                                }
+                            }
 
-// 2. Imprimir las placas (Máximo 12 para no romper el diseño)
-if (!empty($allBadges)) {
-    foreach ($allBadges as $badge) {
-        if ($totalDisplayed >= 12) break; // Límite de la cuadrícula
-        
-        $totalDisplayed++;
-        
-        if ($badge['slot_id'] > 0) {
-            $style = "";
-            $title = "Placa equipada";
-        } else {
-            $style = 'style="opacity: 0.5; filter: grayscale(0.8);"';
-            $title = "En el inventario (No puesta)";
-        }
-        ?>
-        <div class="me-badge-box filled" title="<?= $title ?>: <?= htmlspecialchars($badge['badge_code']) ?>">
-            <img <?= $style ?> src="<?= $config['client']['badges']; ?>/<?= htmlspecialchars($badge['badge_code']); ?>.gif">
-        </div>
-        <?php
-    }
-}
-
-// 3. Rellenar huecos vacíos hasta llegar a 12
-if ($totalDisplayed < 12) {
-    $remaining = 12 - $totalDisplayed;
-    for ($i = 0; $i < $remaining; $i++) {
-        ?>
-        <div class="me-badge-box empty"></div>
-        <?php
-    }
-}
-?>
+                            if ($totalDisplayed < 12) {
+                                $remaining = 12 - $totalDisplayed;
+                                for ($i = 0; $i < $remaining; $i++) {
+                                    ?>
+                                    <div class="me-badge-box empty"></div>
+                                    <?php
+                                }
+                            }
+                        ?>
                     </div>
                 </div>
             </div>

@@ -15,7 +15,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $config['site']['name']; ?>: ¡Créditos gratis, VIP y muchos eventos divertidos!</title>
     <link rel="stylesheet" href="<?= $config['cdn']; ?>/css/index.css">
-    
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $config['cdn']; ?>/img/favicon/32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $config['cdn']; ?>/img/favicon/16x16.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://www.google.com/recaptcha/api.js?render=<?= $config['google']['captcha']['public']; ?>"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
@@ -38,7 +39,7 @@
     <div class="container flex space-between gap-40">
         <div class="left flex-col gap-20">
             <div class="logo flex mb-015 center">
-                <img src="<?= $config['cdn']; ?>/img/Logo-base-HSP.png" alt="Logo de <?= $config['site']['name']; ?>">
+                <img src="<?= $config['site']['logo']; ?>" alt="Logo de <?= $config['site']['name']; ?>">
             </div>
             <h1 class="text-white font-brand mb-015" style="font-size: 36px;">¡Bien, vamos a crear tu cuenta!</h1>
             <form id="userRegister" action="<?= $config['api']; ?>/auth/register<?php if(isset($_GET['ref'])){ echo '?ref=' . $_GET['ref']; } ?>" method="POST" class="register-form-wrapper flex-col gap-15" autocomplete="off">

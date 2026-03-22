@@ -53,4 +53,56 @@ $(document).ready(function() {
                 submitButton.prop('disabled', false).html(originalContent);
             }
         });
+
+    $('#btn-olvide-pass').on('click', function(e) {
+        e.preventDefault();
+
+        Swal.fire({
+            title: 'Recuperar contraseña',
+            text: 'Introduce tu correo electrónico:',
+            input: 'email',
+            inputPlaceholder: 'ejemplo@correo.com',
+            showCancelButton: true,
+            confirmButtonText: 'Enviar enlace',
+            cancelButtonText: 'Cancelar',
+            showLoaderOnConfirm: true,
+            preConfirm: (email) => {
+                if (!email) {
+                    Swal.showValidationMessage('Por favor, ingresa un correo válido');
+                }
+                return email;
+            },
+            allowOutsideClick: () => !Swal.isLoading()
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Aquí ejecutamos el AJAX
+                $.ajax({
+                    url: '/api/auth/reset-password', // <--- CAMBIA ESTO
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        email: result.value,
+                        // Si usas reCAPTCHA v3 invisible, deberías obtener el token aquí
+                        'g-recaptcha-response': '' 
+                    },
+                    beforeSend: function() {
+                        Swal.fire({
+                            title: 'Procesando...',
+                            didOpen: () => { Swal.showLoading(); }
+                        });
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            Swal.fire('¡Enviado!', response.message, 'success');
+                        } else {
+                            Swal.fire('Error', response.message, 'error');
+                        }
+                    },
+                    error: function() {
+                        Swal.fire('Error', 'No se pudo conectar con el servidor.', 'error');
+                    }
+                });
+            }
+        });
     });
+});

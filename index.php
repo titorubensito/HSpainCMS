@@ -15,13 +15,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $config['site']['name']; ?> - <?= $config['site']['desc']; ?></title>
     <link rel="stylesheet" href="<?= $config['cdn']; ?>/css/index.css">
-    
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $config['cdn']; ?>/img/favicon/32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $config['cdn']; ?>/img/favicon/16x16.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://www.google.com/recaptcha/api.js?render=<?= $config['google']['captcha']['public']; ?>"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="<?= $config['cdn']; ?>/js/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="<?= $config['cdn']; ?>/js/index.js?c=<?= time() ;?>"></script>
+    <!-- <script src="<?= $config['cdn']; ?>/js/devtools.js"></script> -->
 </head>
 
 <body>
@@ -38,7 +41,7 @@
     <div class="container flex space-between gap-40">
         <div class="left flex-col gap-20">
             <div class="logo flex center">
-                <img src="<?= $config['cdn']; ?>/img/Logo-base-HSP.png" alt="Logo de <?= $config['site']['name']; ?>">
+                <img src="<?= $config['site']['logo']; ?>" alt="Logo de <?= $config['site']['name']; ?>">
             </div>
             <form id="userLogin" action="<?= $config['api']; ?>/auth/login" method="POST" class="login-form-wrapper flex-col gap-15" autocomplete="off">
                 <div class="box-login aspect-16-9 flex start bg-norepeat"
@@ -46,16 +49,15 @@
                     <div class="form-login flex-col gap-10 p-20 ml-5">
                         <h2 class="text-brand font-brand text-xl mb-010">Nombre de usuario</h2>
                         <p class="text-muted text-sm font-sans mb-5">Escribe tu nombre de usuario e inicia sesión.</p>
-                        <input type="text" name="username" placeholder="Escribe tu nombre de usuario..." class="input"
-                            required>
+                        <input type="text" name="username" placeholder="Escribe tu nombre de usuario..." class="input" required>
 
                         <h2 class="text-brand font-brand text-xl mb-010">Contraseña</h2>
                         <p class="text-muted text-sm font-sans mb-5">Escribe tu contraseña para iniciar sesión.</p>
-                        <input type="password" name="password" placeholder="Escribe tu contraseña..." class="input"
-                            required>
+                        <input type="password" name="password" placeholder="Escribe tu contraseña..." class="input" required>
 
-                        <a href="#" class="text-muted text-xs" style="text-decoration: underline;">¿Olvidaste tu
-                            contraseña?</a>
+                        <!-- <a href="#" class="text-muted text-xs" style="text-decoration: underline;">¿Olvidaste tu
+                            contraseña?</a> -->
+                        <a href="#" id="btn-olvide-pass" class="text-muted text-xs" style="text-decoration: underline;">¿Olvidaste tu contraseña?</a>
                     </div>
                 </div>
 
