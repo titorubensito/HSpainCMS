@@ -70,6 +70,16 @@
         date_default_timezone_set('UTC');
     }
 
-    setlocale(LC_MONETARY, 'es_ES');
+    $localeSet = setlocale(
+        LC_MONETARY,
+        'es_ES.UTF-8',
+        'es_ES.utf8',
+        'es_ES',
+        'Spanish_Spain.1252'
+    );
+
+    if ($localeSet === false) {
+        setlocale(LC_MONETARY, 'C');
+    }
 
 ?>
