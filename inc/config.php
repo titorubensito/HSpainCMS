@@ -3,9 +3,9 @@
     $config = [
         "site" => [
             "name"          => "HSpain",
-            "url"           => "http://localhost",
-            "swf"           => "https://swf.hlat.me",
-            "avatar"        => "https://imager.hlat.me",
+            "url"           => "",
+            "swf"           => "",
+            "avatar"        => "",
             "version"       => "1.0.3",
             "desc"          => "¡Créditos gratis, VIP y muchos eventos divertidos!",
             "logo"          => "https://i.imgur.com/bSgrFNA.png",
@@ -31,10 +31,10 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => "51.38.221.167",
-            "user"    => "root",
-            "pass"    => 'XhJF-$Cz[74KTchm',
-            "name"    => "hspain",
+            "host"    => "",
+            "user"    => "",
+            "pass"    => '',
+            "name"    => "",
             "charset" => "utf8mb4"
         ],
         "social" => [
@@ -51,8 +51,8 @@
             "tag" => "G-LLLG2BCTX8"
         ],
         "email" => [
-            "api" => "re_bD2vRLeK_Fw1HKuRf5s7P9AEfA4FdQ7Pq",
-            "noreply" => "resend@hlat.me"
+            "api" => "",
+            "noreply" => ""
         ],
         "timezone" => "Europe/Madrid"
     ];
