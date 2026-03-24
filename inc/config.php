@@ -3,7 +3,7 @@
     $config = [
         "site" => [
             "name"          => "HSpain",
-            "url"           => "http://192.168.1.202",
+            "url"           => "http://localhost",
             "swf"           => "https://swf.hlat.me",
             "avatar"        => "https://imager.hlat.me",
             "version"       => "1.0.3",
@@ -31,10 +31,10 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => null,
-            "user"    => null,
-            "pass"    => null,
-            "name"    => null,
+            "host"    => "51.38.221.167",
+            "user"    => "root",
+            "pass"    => 'XhJF-$Cz[74KTchm',
+            "name"    => "hspain",
             "charset" => "utf8mb4"
         ],
         "social" => [

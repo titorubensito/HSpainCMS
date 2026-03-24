@@ -6,6 +6,8 @@ Options -Indexes
 RewriteRule ^user/register/([a-zA-Z0-9_-]+)$ register.php?ref=$1 [L,QSA]
 RewriteRule ^user/register$ register.php [L]
 RewriteRule ^me$ me.php [L]
+RewriteRule ^comunidad$ comunidad.php [L]
+RewriteRule ^tienda$ tienda.php [L]
 
 RewriteRule ^user/logout$ forms/auth/logout.php [L]
 RewriteRule ^equipo$ team.php [L]
@@ -20,6 +22,9 @@ RewriteRule ^client$ client.php [L]
 RewriteRule ^mantenimiento$ mantenimiento.php [L]
 
 RewriteRule ^assets/js/devtools.js$ assets/js/devtools.php [L]
+
+RewriteRule ^support/([a-zA-Z0-9_-]+)/?$ support/$1.php [L,QSA]
+RewriteRule ^reglamento/([a-zA-Z0-9_-]+)/?$ reglamento/$1.php [L,QSA]
 
 
 ErrorDocument 404 /errorpage.php

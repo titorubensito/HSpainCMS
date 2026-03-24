@@ -1,0 +1,549 @@
+.tienda-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+.tienda-layout {
+    width: 1150px;
+    max-width: calc(100% - 24px);
+    display: flex;
+    align-items: flex-start;
+    align-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+    height: auto;
+}
+
+.tienda-main {
+    width: 677px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 736px;
+}
+
+.tienda-sidebar {
+    width: 456px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tienda-accent {
+    color: rgb(0, 209, 255);
+}
+
+.tienda-alert-banner,
+.tienda-info-card,
+.tienda-package-card,
+.tienda-vip-points-card,
+.tienda-side-card {
+    color: #fff;
+    border-radius: 10px;
+}
+
+.tienda-alert-banner {
+    background: url('../img/banner-informacion.png');
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 10px;
+    width: 675px;
+    height: 40px;
+    font-family: 'Segoe UI Regular';
+    font-size: 13px;
+}
+
+.tienda-alert-banner span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tienda-info-card {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: url('../img/contenedor-informacion.png');
+    width: 676px;
+    height: 201px;
+    padding: 20px;
+}
+
+.tienda-info-card h2 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1;
+    font-family: 'Segoe UI Bold';
+}
+
+.tienda-info-card p,
+.tienda-package-card p {
+    color: #fff;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.tienda-info-card p {
+    max-width: 460px;
+}
+
+.tienda-package-title,
+.tienda-benefit-item strong,
+.tienda-chest-content strong,
+.tienda-balance-list strong,
+.tienda-vip-item span {
+    font-family: 'Segoe UI Bold';
+}
+
+.tienda-info-card h2 + p {
+    margin-top: 2px;
+}
+
+.tienda-info-card p + h2 {
+    margin-top: 6px;
+}
+
+.tienda-package-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: url('../img/contenedor-paquetes.png');
+    width: 676px;
+    height: 201px;
+    padding: 16px 20px 14px;
+}
+
+.tienda-package-title {
+    color: #fff;
+    font-size: 20px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+.tienda-package-card p {
+    margin-top: 5px;
+}
+
+.tienda-package-card p:first-of-type {
+    margin-bottom: 0;
+}
+
+.tienda-package-card p:last-of-type {
+    margin-bottom: 8px;
+}
+
+.tienda-buy-button,
+.tienda-redeem-button,
+.tienda-vip-item button {
+    border: 0;
+    color: #fff;
+    font-family: 'Segoe UI Bold';
+    cursor: pointer;
+}
+
+.tienda-buy-button {
+    background: url('../img/boton-comprar.png');
+    height: 33px;
+    width: calc(100% + 12px);
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 33px;
+    padding-top: 0;
+    margin-top: auto;
+    align-self: center;
+    margin-left: -6px;
+    margin-right: -6px;
+}
+
+.tienda-vip-points-card {
+    width: 674px;
+    padding: 20px;
+    background: url('../img/contenedor-recargar-vip.png');
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 330px;
+    padding-top: 0;
+}
+
+.tienda-card-header {
+    align-self: start;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin-bottom: 5px;
+    padding: 0;
+    gap: 10px;
+}
+
+.tienda-vip-points-card .tienda-card-header {
+    height: 45px;
+    padding: 9px 10px 0;
+}
+
+.tienda-side-balance .tienda-card-header {
+    height: 40px;
+    padding: 8px 20px 0;
+}
+
+.tienda-side-coupon .tienda-card-header {
+    height: 40px;
+    padding: 8px 10px 0;
+}
+
+.tienda-side-benefits .tienda-card-header {
+    height: 40px;
+    padding: 9px 11px 0;
+    margin-bottom: 0;
+}
+
+.tienda-side-chest .tienda-card-header {
+    height: 40px;
+    padding: 8px 20px 0;
+}
+
+.tienda-card-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-family: 'Segoe UI Bold';
+    color: #fff;
+}
+
+.tienda-vip-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.tienda-vip-item {
+    background: url('../img/banner-vip-points.png');
+    width: 205px;
+    padding: 10px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tienda-vip-item span {
+    font-size: 18px;
+    color: #00d1ff;
+    align-self: flex-end;
+    margin: 10px 26px 18px 0;
+}
+
+.tienda-vip-item button {
+    height: 40px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.tienda-side-card {
+    width: 459px;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 0;
+}
+
+.tienda-side-balance {
+    background: url('../img/contenedor-rare-mensual.png');
+    height: 200px;
+}
+
+.tienda-side-coupon {
+    background: url('../img/contenedor-cupón.png');
+    padding: 20px;
+    padding-top: 0;
+    height: 200px;
+}
+
+.tienda-side-benefits {
+    background: url('../img/salas.png');
+    height: 378px;
+}
+
+.tienda-side-chest {
+    background: url('../img/contenedor-exclusivo-vip.png');
+    height: 256px;
+}
+
+.tienda-balance-content,
+.tienda-chest-content {
+    display: flex;
+    gap: 5px;
+}
+
+.tienda-balance-content {
+    height: 135px;
+    background: url('../img/recuadro-base-saldo.png');
+    width: 442px;
+}
+
+.tienda-balance-avatar {
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.tienda-balance-avatar .img-fluid:last-child {
+    margin-left: 0;
+}
+
+.tienda-keko-head {
+    margin-bottom: -24px;
+    margin-top: 0;
+    z-index: 1;
+    margin-left: 0;
+    align-self: center;
+}
+
+.tienda-balance-list {
+    width: 216px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.tienda-balance-list div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 25px;
+    width: 100%;
+}
+
+.tienda-balance-list span {
+    color: #fff;
+    font-size: 14px;
+}
+
+.tienda-balance-list strong {
+    margin-left: auto;
+    color: #00d1ff;
+    font-size: 25px;
+}
+
+.tienda-side-coupon p,
+.tienda-side-note,
+.tienda-chest-content span {
+    color: rgb(234, 234, 234);
+    font-size: 14px;
+    margin: 0;
+}
+
+.tienda-side-coupon p {
+    margin-top: 2px;
+    margin-bottom: 10px;
+}
+
+.tienda-side-coupon input {
+    height: 49px;
+    width: 421px;
+    background: rgba(255, 255, 255, 0);
+    border: 0;
+    margin-top: -4px;
+    color: #fff;
+    font-size: 14px;
+    padding: 0 14px;
+}
+
+.tienda-side-coupon input::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.tienda-redeem-button {
+    background: url('../img/boton-canejar.png');
+    height: 38px;
+    width: 433px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -7px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.tienda-side-benefits .tienda-side-note {
+    text-align: center;
+    font-style: italic;
+}
+
+.tienda-side-benefits .tienda-side-note:first-of-type {
+    margin-top: 15px;
+    margin-bottom: 14px;
+}
+
+.tienda-side-benefits .tienda-side-note:last-child {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.tienda-benefit-item {
+    background: url('../img/banner-salas.png');
+    height: 65px;
+    width: 435px;
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.tienda-side-benefits .tienda-benefit-item:last-of-type {
+    margin-bottom: 0;
+}
+
+.tienda-benefit-item > img {
+    width: 104px;
+    height: 63px;
+    object-fit: contain;
+    padding: 12px;
+}
+
+.tienda-benefit-item > div {
+    height: 45px;
+    display: flex;
+    margin-top: 10px;
+    flex-direction: column;
+}
+
+.tienda-benefit-item strong,
+.tienda-chest-content strong {
+    display: block;
+    color: #00d1ff;
+    font-size: 16px;
+}
+
+.tienda-benefit-item span {
+    color: #fff;
+    font-size: 13px;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.tienda-side-chest .tienda-side-note {
+    text-align: center;
+    font-style: italic;
+    width: 444px;
+    height: 27px;
+    margin-top: 4px;
+}
+
+.tienda-chest-content {
+    height: 148px;
+    width: 441px;
+    margin-top: 6px;
+    align-items: flex-start;
+}
+
+.tienda-chest-content > img {
+    width: 93px;
+    height: 83px;
+    flex: 0 0 93px;
+    max-width: 93px;
+    object-fit: contain;
+    align-self: center;
+    margin-left: 12px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.tienda-chest-content > div {
+    width: auto;
+    flex: 1;
+    padding: 6px 7px 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tienda-chest-content span {
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.15;
+    margin-top: 0;
+}
+
+@media (max-width: 1200px) {
+    .tienda-layout {
+        justify-content: center;
+    }
+
+    .tienda-main,
+    .tienda-sidebar {
+        width: 100%;
+        max-width: 736px;
+    }
+
+    .tienda-alert-banner,
+    .tienda-info-card,
+    .tienda-package-card,
+    .tienda-vip-points-card,
+    .tienda-side-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .tienda-balance-content,
+    .tienda-benefit-item,
+    .tienda-chest-content,
+    .tienda-side-coupon input,
+    .tienda-redeem-button {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .tienda-page {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    .tienda-alert-banner {
+        height: auto;
+        min-height: 40px;
+        padding: 10px;
+    }
+
+    .tienda-alert-banner span {
+        white-space: normal;
+        overflow: visible;
+    }
+
+    .tienda-vip-item {
+        width: 100%;
+    }
+
+}

@@ -1,6 +1,11 @@
 <?php
 
-    require dirname(__DIR__) . '/vendor/autoload.php';
+    $composerAutoload = dirname(__DIR__) . '/vendor/autoload.php';
+    if (file_exists($composerAutoload)) {
+        require_once $composerAutoload;
+    } else {
+        error_log('Composer autoload file not found at ' . $composerAutoload . '. Run "composer install" to enable external dependencies.');
+    }
 
     // session_start([
     //     'cookie_lifetime' => 86400,
