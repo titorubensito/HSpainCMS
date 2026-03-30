@@ -1,16 +1,20 @@
     <?php 
     // Consultamos los eventos incluyendo la información del staff (username y look)
-    $stmt = $conn->prepare("
-        SELECT 
-            e.title, e.room_id, e.date_start, e.reward, 
-            u.username as staff_name, u.look as staff_look 
-        FROM cms_events e
-        LEFT JOIN users u ON e.user_id = u.id
-        ORDER BY e.id DESC 
-        LIMIT 3
-    ");
-    $stmt->execute();
-    $top_eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    try {
+        $stmt = $conn->prepare("
+            SELECT 
+                e.title, e.room_id, e.date_start, e.reward, 
+                u.username as staff_name, u.look as staff_look 
+            FROM cms_events e
+            LEFT JOIN users u ON e.user_id = u.id
+            ORDER BY e.id DESC 
+            LIMIT 3
+        ");
+        $stmt->execute();
+        $top_eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch(Exception $e) {
+        $top_eventos = [];
+    }
 
     if (empty($top_eventos)) { 
     ?>

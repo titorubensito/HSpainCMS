@@ -18,6 +18,8 @@
 
     if (empty($username) || empty($password)) msg(false, 'Campos obligatorios vacíos');
 
+    /* CAPTCHA DESACTIVADO PARA DESARROLLO EN LOCAL */
+    /*
     $captcha_secret = $config['google']['captcha']['secret'] ?? null;
     if (!empty($captcha_secret)) {
         $ch = curl_init("https://www.google.com/recaptcha/api/siteverify");
@@ -31,6 +33,7 @@
             msg(false, 'Error de seguridad reCAPTCHA.');
         }
     }
+    */
 
     try {
         $stmt = $conn->prepare("SELECT id, username, password, rank, machine_id FROM users WHERE username = ? LIMIT 1");

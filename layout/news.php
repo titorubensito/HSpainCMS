@@ -1,37 +1,32 @@
 <?php
-    $stmt = $conn->prepare("SELECT title, slug, short_story, image FROM cms_news WHERE status = 'published' ORDER BY id DESC LIMIT 1");
-    $stmt->execute();
-    $latest_news = $stmt->fetch(PDO::FETCH_ASSOC);
+    try {
+        $stmt = $conn->prepare("SELECT id, title, image, short_story FROM cms_news WHERE status = 'published' ORDER BY id DESC LIMIT 1");
+        $stmt->execute();
+        $latest_news = $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch(Exception $e) {
+        $latest_news = false;
+    }
 
     if ($latest_news):
-        $placeholder = 'data:image/png;base64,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LeI5gRQCahAgQIDAoAUErEGP3+YJECBAgACBeQjkGrDmsVc1CRAgQIAAAQKdCAhYnTBbhAABAgTqELALApMJCFiTObmKAAECBAgQIDCxgIA1MZULCRBIIaAGAQIEhiAgYA1hyvZIgAABAgQIdCogYHXKnWIxNQgQIECAAIHcBQSs3CekPwIECBAgUIKAHlcICFgrODwhQIAAAQIECGxeQMDavKEKBAgQSCGgBgECFQkIWBUN01YIECBAgACBPAQErDzmoIsUAmoQIECAAIFMBASsTAahDQIECBAgQKAegeUBq55d2QkBAgQIECBAoEcBAatHfEsTIECAwCQCriFQnoCAVd7MdEyAAAECBAhkLiBgZT4g7RFIIaAGAQIECHQrIGB16201AtUKXHTHLc2eh7/WXPere5prf/mVZtfePUt7vep7d7bH43xcNzoR18S1cc87fvrFZse7rhidmvr3JV/4aLtG1IpHPB8VufIbd6w4F/3EuVgv1o3r4xF/x7E450GAAIHNCAhYE+m5iACB9QQiKL35thua5x94rHnsvZ9r/vPEM80Fn7yxvSXCzRnbtzVPfvq+9nxcF9dHkHnLp/a218Y9/zt6rHnrnR9u75n2R9R70/ve3uz/8v3t+od+8uvm3JuvWQp5W3bvaI785qn2XKz1xMfvbZe48PabmmP7D7bHo784GMfitwcBAgQ2IyBgbUbPvQQItALb33l5c/y5fzZP3/2D9vmTn7mvGYWYCDfHFkPMkUefao7+9k/t+bh+63lvbF635czm6OP722NHH3+62XL+OUuhqD24+CPebYqQtvhn+w5XvMu0/N2pOP78A/ua39/61cUAty+erlgnglwEvJcOHG7PLf8RfcYjjkV/0ee2S89r14ljHgSyF9BgtgIL2XamMQIEihE468KdzSsvn2hGH/fF73hXaXW4efngi80r/z7WxPVnXby73d9Lzxxqfx8/9GL7e3S8fbL44y/3/rjZetHOJj5a3HnLte07TqMgt3h67H+jGlEzgtzCG7Y1uz/07vZjwlFv426MMBjvpEXYGnfeMQIECEwqsDDpha4jQIDAegKvv/yC5h/3P9x+3BbvZsVHhKNwM+6+LbsX38Haeua4UyuORdg5/PN9zXkfeX9zzgeuap7/2aMrzq9+EqFu963Xtx89Pnvfg80obB34zi+WeouPJuO6pmmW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';
-        $news_image = !empty($latest_news['image']) ? $latest_news['image'] : $placeholder;
+        $news_image = $config['cdn'] . '/img/promo_jetset.png';
+        $news_title = $latest_news['title'] ?? '¡Bienvenidos a HSpain!';
+        $news_short = $latest_news['short_story'] ?? 'Se aproxima una ola de novedades...';
 ?>
     <div class="me-news-container">
         <div class="me-news-promo" 
              id="newsPromoBanner"
-             style="background-image: url('<?= htmlspecialchars($news_image); ?>');">
+             style="background-image: url('<?= $news_image ?>'); background-size: cover; background-position: center;">
             
-            <img src="<?= htmlspecialchars($news_image); ?>" 
-                 style="display:none;" 
-                 onerror="document.getElementById('newsPromoBanner').style.backgroundImage = 'url(<?= $placeholder ?>)';"
-                 alt="checker">
-
             <div class="me-news-title-bar">
-                <span class="me-news-title-text"><?= htmlspecialchars($latest_news['title']); ?></span>
+                <span class="me-news-title-text"><?= htmlspecialchars($news_title); ?></span>
             </div>
             <div class="me-news-body">
                 <div class="me-news-description">
                     <span class="desc-text">
-                        <?php 
-                            $short_text = $latest_news['short_story'];
-                            echo (mb_strlen($short_text) > 25) 
-                                ? htmlspecialchars(mb_substr($short_text, 0, 25)) . '...' 
-                                : htmlspecialchars($short_text); 
-                        ?>
+                        <?= (mb_strlen($news_short) > 35) ? htmlspecialchars(mb_substr($news_short, 0, 35)) . '...' : htmlspecialchars($news_short); ?>
                     </span>
                 </div>
-                <a href="<?= $config['site']['url']; ?>/noticias/<?= htmlspecialchars($latest_news['slug']); ?>" class="me-news-read-more">
+                <a href="<?= $config['site']['url']; ?>/noticias/<?= $latest_news['id']; ?>" class="me-news-read-more">
                     <span>¡Ver más!</span>
                 </a>
             </div>
@@ -39,6 +34,6 @@
     </div>
 <?php else: ?>
     <div class="me-news-container">
-        <p style="text-align:center; padding: 20px;">No hay noticias disponibles por ahora.</p>
+        <p style="text-align:center; padding: 20px; color: white;">No hay noticias disponibles por ahora.</p>
     </div>
 <?php endif; ?>

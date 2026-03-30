@@ -3,9 +3,9 @@
     $config = [
         "site" => [
             "name"          => "HSpain",
-            "url"           => "",
-            "swf"           => "",
-            "avatar"        => "",
+            "url"           => "http://localhost",
+            "swf"           => "http://localhost/swf",
+            "avatar"        => "https://habbo.it/habbo-imaging/avatarimage?figure=",
             "version"       => "1.0.3",
             "desc"          => "¡Créditos gratis, VIP y muchos eventos divertidos!",
             "logo"          => "https://i.imgur.com/bSgrFNA.png",
@@ -31,10 +31,10 @@
             "home_room" => 0
         ],
         "db" => [
-            "host"    => "",
-            "user"    => "",
-            "pass"    => '',
-            "name"    => "",
+            "host"    => "localhost",
+            "user"    => "root",
+            "pass"    => 'root',
+            "name"    => "hotel",
             "charset" => "utf8mb4"
         ],
         "social" => [

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
     require_once __DIR__ . '/layout/header.php';
     echo userSession(true);
@@ -110,7 +110,7 @@
                             <div class="me-friend-online-item" <?= $style ?>>
                                 <div class="me-friend-avatar-box">
                                     <img width="10" height="10" src="<?= $config['cdn']; ?>/img/<?= $indicator ?>" class="me-online-indicator">
-                                    <div class="avatar-head" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml');"></div>
+                                    <div class="head-online" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml&headonly=1');"></div>
                                 </div>
                                 <div class="me-friend-label">
                                     <span class="name"><?= htmlspecialchars($friend['username']); ?></span>
@@ -173,8 +173,7 @@
                                 }
                                 ?>
                                 <div class="me-friend-box <?= $classOffline ?>" title="<?= $title ?>">
-                                    <!-- <img src="<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=3&gesture=sml&headonly=1"> -->
-                                    <div class="avatar-friends" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml');"></div>
+                                    <div class="head-friends" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $friend['look']; ?>&head_direction=2&gesture=sml&headonly=1');"></div>
                                 </div>
                                 <?php
                             }
@@ -211,7 +210,6 @@
                                 COALESCE(um.task, 0) as current
                             FROM battle_pass_missions m
                             LEFT JOIN battle_pass_users_missions um ON m.id = um.mission_id AND um.user_id = ?
-                            WHERE m.id > 0 
                             ORDER BY m.id ASC 
                             LIMIT 6
                         ");
@@ -220,6 +218,7 @@
 
                         if (!empty($missions)) {
                             foreach ($missions as $mission) {
+                                
                                 if ($mission['current'] >= $mission['goal']) {
                                     $statusClass = "completed";
                                     $currentProgress = $mission['goal'];
@@ -233,15 +232,20 @@
                                 $missionImage = !empty($mission['image']) ? $mission['image'] : $placeholder;
                                 ?>
                                 <div class="me-achievement-item <?= $statusClass ?>">
-                                    <div>
+                                    <div class="me-achievement-icon-box" style="margin-left: 5px;">
                                         <img width="35" height="35" 
-                                            src="<?= htmlspecialchars($missionImage) ?>" 
+                                            src="<?= $config['cdn']; ?>/img/<?= htmlspecialchars($mission['image']) ?>" 
                                             onerror="this.onerror=null; this.src='<?= $placeholder ?>';"
-                                            alt="Mission Icon">
+                                            alt="Mission Icon" 
+                                            style="filter: drop-shadow(0px 0px 2px rgba(255,255,255,0.4));">
                                     </div>
                                     <div class="me-achievement-text">
-                                        <span class="name"><?= htmlspecialchars($mission['name']); ?></span>
-                                        <span class="ach-progress"><?= htmlspecialchars($mission['description']); ?> (<?= $currentProgress ?>/<?= $mission['goal'] ?>)</span>
+                                        <span class="name" style="text-shadow: 0px 1px 2px rgba(0,0,0,0.5);">
+                                            <?= htmlspecialchars($mission['name']); ?>
+                                        </span>
+                                        <span class="ach-progress">
+                                            <?= htmlspecialchars($mission['description']); ?> (<?= $currentProgress ?>/<?= $mission['goal'] ?>)
+                                        </span>
                                     </div>
                                 </div>
                                 <?php
@@ -319,10 +323,36 @@
                     </div>
                 </div>
                 <div class="me-mentions-list">
-                    <div class="me-mention-item">
-                        <img class="img-fluid" width="16" height="14" src="<?= $config['cdn']; ?>/img/noti.png">
-                        <span>Usuario</span>
-                    </div>
+                    <?php
+                    $stmtMentions = $conn->prepare("
+                        SELECT m.id, m.author_id, m.message, m.date, u.username, u.look 
+                        FROM cms_mentions m 
+                        JOIN users u ON m.author_id = u.id 
+                        WHERE m.user_id = ? 
+                        ORDER BY m.id DESC 
+                        LIMIT 10
+                    ");
+                    $stmtMentions->execute([$_SESSION['id']]);
+                    $mentions = $stmtMentions->fetchAll();
+
+                    if (!empty($mentions)) {
+                        foreach ($mentions as $mention) {
+                            ?>
+                            <div class="me-mention-item" title="<?= htmlspecialchars($mention['message'] ?? 'Te mencionó'); ?>">
+                                <div class="mention-avatar-head" style="background: url('<?= $config['site']['avatar']; ?>/?figure=<?= $mention['look']; ?>&head_direction=2&gesture=sml&headonly=1');"></div>
+                                <img width="16" height="14" src="<?= $config['cdn']; ?>/img/noti.png" style="margin-right: 5px;">
+                                <span class="mention-name"><?= htmlspecialchars($mention['username']); ?></span>
+                            </div>
+                            <?php
+                        }
+                    } else {
+                        ?>
+                        <div class="me-mention-item no-mentions">
+                           <span style="opacity: 0.6; font-size: 13px; margin: 5px auto;">No tienes nuevas menciones.</span>
+                        </div>
+                        <?php
+                    }
+                    ?>
                 </div>
             </div>
 

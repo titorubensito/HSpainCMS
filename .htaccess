@@ -10,7 +10,8 @@ RewriteRule ^comunidad$ comunidad.php [L]
 RewriteRule ^tienda$ tienda.php [L]
 
 RewriteRule ^user/logout$ forms/auth/logout.php [L]
-RewriteRule ^equipo$ team.php [L]
+RewriteRule ^equipo$ team.php [L,QSA]
+RewriteRule ^team$ team.php [L,QSA]
 
 RewriteRule ^user/reset/([a-zA-Z0-9_-]+)$ reset-password.php?token=$1 [L,QSA]
 

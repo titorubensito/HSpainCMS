@@ -145,13 +145,21 @@
         }
     }
 
-    function generateSSO($length = 32) {
-        global $config;
-        $prefix = "CodetechES";
+    function generateSSO($userId, $length = 32) {
+        global $conn, $config;
+        if (empty($userId)) return null;
+
+        $prefix = "HSpain";
         $version = $config['site']['version'];
         
         $randomPart = bin2hex(random_bytes($length / 2));
-        return sprintf('%s-%s-%s-SSO', $prefix, $version, $randomPart);
+        $sso = sprintf('%s-%s-%s-SSO', $prefix, $version, $randomPart);
+
+        // ACTUALIZAR BASE DE DATOS PARA EL EMULADOR
+        $stmt = $conn->prepare("UPDATE users SET auth_ticket = ? WHERE id = ?");
+        $stmt->execute([$sso, $userId]);
+
+        return $sso;
     }
 
     function cms_log($action, $data = null) {
@@ -186,6 +194,7 @@
     }
 
     function checkFastLimit($maxRequests = 10, $blockSeconds = 60) {
+        return true; // DESACTIVADO PARA QUE NITRO CARGUE BIEN LOS ASSETS
     $ip = $_SERVER['REMOTE_ADDR'];
     $hash = md5($ip);
     $file = sys_get_temp_dir() . '/rate_' . $hash; // Archivo en /tmp (muy rápido)

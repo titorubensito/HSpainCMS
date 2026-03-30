@@ -6,7 +6,7 @@
         exit;
     }
 
-    $ssonow = GenerateSSO();
+    $ssonow = generateSSO($_SESSION['id']);
 
     $params = [
         'sso' => $_SERVER['REMOTE_ADDR'] ? 'null' : $ssonow,
@@ -37,9 +37,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title><?= $config['site']['name']; ?> - Jugando como <?= user($_SESSION['id'], 'username'); ?></title>
-    <script type="module" crossorigin src="<?= $config['cdn']; ?>/cliente/assets/index-b4930ab0.js"></script>
-    <link rel="modulepreload" crossorigin href="<?= $config['cdn']; ?>/cliente/assets/vendor-48792d42.js">
-    <link rel="modulepreload" crossorigin href="<?= $config['cdn']; ?>/cliente/assets/nitro-renderer-493a6bde.js">
+    <script type="module" crossorigin src="<?= $config['cdn']; ?>/cliente/assets/index-d8fc2dd7.js"></script>
+    <link rel="modulepreload" crossorigin href="<?= $config['cdn']; ?>/cliente/assets/vendor-b1cc5d68.js">
     <link rel="stylesheet" href="<?= $config['cdn']; ?>/cliente/src/assets/index.css?c=<?= time(); ?>">
   </head>
 <body>
@@ -50,8 +49,7 @@
         "config.urls": [ '<?= $config['cdn']; ?>/cliente/renderer-config.json?c=<?= time(); ?>', '<?= $config['cdn']; ?>/cliente/ui-config.json?c=<?= time(); ?>' ],
         "external.texts.url": "<?= $config['site']['swf']; ?>/gamedata/json/ExternalTexts.json?c=<?= time(); ?>",
         "thumbnails.url": "<?= $config['site']['swf']; ?>/c_images/camera/thumbnail/%thumbnail%.png?c=<?= time(); ?>",
-        "sso.ticket": (new URLSearchParams(window.location.search).get('sso') || null),
-        "sso.ticket": "<?= $ticket; ?>",
+        "sso.ticket": "<?= $ssonow; ?>",
         "forward.type": (new URLSearchParams(window.location.search).get('room') ? 2 : -1),
         "forward.id": (new URLSearchParams(window.location.search).get('room') || 0),
         "friend.id": (new URLSearchParams(window.location.search).get('friend') || 0),
