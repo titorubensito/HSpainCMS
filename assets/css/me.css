@@ -269,6 +269,19 @@ body {
     z-index: 1;
 }
 
+.me-user-avatar .avatar-self-render {
+    width: auto;
+    height: 122px;
+    max-width: 100%;
+    object-fit: none;
+    object-position: center bottom;
+    image-rendering: auto;
+    filter: none;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .me-user-details {
     width: 65%;
     height: 100%;
@@ -2001,26 +2014,84 @@ a.me-news-read-more {
 .head-online {
     width: 45px;
     height: 45px;
-    background-position: -3px -11px !important;
-    background-repeat: no-repeat !important;
-    background-size: initial !important;
+    overflow: hidden;
+    position: relative;
     transform: translateX(-3px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
 
 .head-friends {
     width: 38px;
     height: 38px;
-    background-position: center -11px !important;
-    background-repeat: no-repeat !important;
-    background-size: initial !important;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
 
 .mention-avatar-head {
     width: 30px;
     height: 30px;
-    background-position: center -17px !important;
-    background-repeat: no-repeat !important;
+    overflow: hidden;
+    position: relative;
     filter: drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.5));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.avatar-friend-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    image-rendering: auto;
+}
+
+.avatar-image-failed {
+    background-image: url('../img/kekocabesa.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 70% auto;
+}
+
+.avatar-friend-image-online {
+    width: 38px;
+    height: 38px;
+    transform: scale(2.35) translateY(-16px);
+    transform-origin: center top;
+}
+
+.avatar-friend-image-grid {
+    width: 38px;
+    height: 38px;
+    transform: scale(2.35) translateY(-16px);
+    transform-origin: center top;
+}
+
+.avatar-friend-image-mention {
+    width: 38px;
+    height: 38px;
+    transform: scale(2.7) translateY(-10px);
+    transform-origin: center top;
+}
+
+.cms-avatar-renderer-frame {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .friend-avatar-head {
